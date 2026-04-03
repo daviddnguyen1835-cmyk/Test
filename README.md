@@ -1,69 +1,55 @@
-# Neural Odyssey: Journey Through Your Mind
+# Nexus Prime — A Sci-Fi Dating Sim
 
-A sci-fi point-and-click psychology adventure game built as a single HTML5 file. Pilot the **PsycheShip** through the **MindVerse** — a navigable digital map of the human mind — and collect **Insight Crystals** by learning real psychology.
+A point-and-click dialogue-driven dating sim set on a deep-space station, built as a single HTML5 file. Meet five romanceable characters — humans and aliens — and navigate branching conversations that shape your relationships.
 
-**Target age:** 14+ &nbsp;|&nbsp; **No installation required** — open `neural-odyssey.html` in any browser.
+**No installation required** — open `neural-odyssey.html` in any browser.
 
 ---
 
 ## How to Play
 
 1. Open `neural-odyssey.html` in a web browser
-2. Click **LAUNCH MISSION** on the title screen
-3. Read the A.R.I.A briefing, then click **BEGIN MISSION**
-4. On the brain map, click any glowing node to enter a neural region
-5. Click all **3 scan nodes** inside the region to reveal psychology content
-6. Once all 3 nodes are scanned, click **COLLECT INSIGHT CRYSTAL**
-7. Collect all **5 crystals** to complete the mission
+2. Click **BEGIN STORY** on the title screen
+3. Enter your character's name
+4. Read the narrative intro, then click **BEGIN**
+5. On the station map, click any location to visit a character
+6. Read their dialogue, then pick from **3 response options**
+7. Better choices earn more affection — the top option is the most romantic
+8. Each character has **4 conversation stages** that unlock as you build affection
+9. Complete all 5 character stories to finish the game
 
 ---
 
-## The MindVerse — 5 Neural Regions
+## Characters
 
-| Region | Brain Area | Psychology Covered |
-|---|---|---|
-| 🧠 **Memory Archives** | Hippocampus | Episodic, semantic & procedural memory · encoding/storage/retrieval · spaced repetition · Method of Loci · chunking |
-| ❤️ **Emotion Core** | Amygdala / Limbic System | Ekman's 6 universal emotions · fight-or-flight-freeze · emotional intelligence (EQ) · mirror neurons & empathy |
-| ⚡ **Command Bridge** | Prefrontal Cortex | Kahneman's System 1 vs System 2 · decision fatigue · teen brain development · impulse control · divergent/convergent thinking |
-| 🌌 **Dream Nebula** | Unconscious Mind | REM sleep & dream functions · Freud's iceberg model · 95% unconscious processing · self-awareness & metacognition |
-| ⭐ **Self Matrix** | Identity Core | Big Five personality (OCEAN) · Erikson's identity stages · James Marcia's moratorium · Carol Dweck's growth mindset · neuroplasticity |
+| Character | Species | Role | Location | Color |
+|---|---|---|---|---|
+| 👩‍🔧 **Lyra Chen** | Human | Chief Engineer | Engineering Bay | Coral |
+| 👽 **Ambassador Zara'vyn** | Velorian (alien) | Diplomat | Diplomatic Lounge | Blue |
+| 👩‍✈️ **Captain Nova Reyes** | Human | Fighter Pilot | Hangar Bay | Orange |
+| 🧬 **Dr. Kira'leth** | Sylvari (alien) | Xenobiologist | Research Lab | Lavender |
+| 🍸 **Mira Solace** | Half-Zenthari | Bartender & Owner | Stellar Bar | Cyan |
 
 ---
 
 ## Features
 
-- **Animated starfield** background with CRT scanlines overlay
-- **A.R.I.A** — AI guide whose messages update as you progress
-- **Neural Codex** — 15 unlockable psychology cards, one per scan node
-- **Insight Crystal** collection system with a progress bar
-- **Victory screen** when all 5 regions are fully mapped
-- Fully responsive sci-fi UI with glowing effects and pulsing nodes
-- Zero dependencies — pure HTML, CSS, and vanilla JavaScript
-
----
-
-## Psychology Concepts Referenced
-
-| Psychologist | Concept |
-|---|---|
-| George Miller | Working memory capacity (7 ± 2) |
-| Elizabeth Loftus | Reconstructive memory & false memories |
-| Paul Ekman | Universal facial expressions of emotion |
-| Daniel Kahneman | System 1 vs System 2 thinking |
-| Peter Salovey & John Mayer | Emotional Intelligence (EQ) |
-| Erik Erikson | Psychosocial stages of development |
-| James Marcia | Identity statuses & moratorium |
-| Carol Dweck | Fixed vs growth mindset |
-| Sigmund Freud | Iceberg model of the unconscious |
-| Tasha Eurich | Internal vs external self-awareness |
-| Antti Revonsuo | Threat simulation theory of dreams |
+- **Branching dialogue** — 3 choices per conversation, each with unique character reactions
+- **Affection system** — tracks relationship progress per character (Stranger → Romantic)
+- **20 unique scenes** — 4 stages per character, each with full narrative dialogue
+- **Relationship sidebar** — real-time progress bars and status labels
+- **Player name entry** — your name appears in the story
+- **Animated starfield** background with CRT scanlines
+- **Affection popups** — visual feedback on every choice
+- **Day counter** — tracks your time on the station
+- Zero dependencies — pure HTML, CSS, and vanilla JavaScript (~63 KB)
 
 ---
 
 ## File Structure
 
 ```
-neural-odyssey.html   ← the entire game (single file, ~52 KB)
+neural-odyssey.html   ← the entire game (single file)
 README.md
 ```
 
