@@ -3,693 +3,677 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Neural Odyssey — Journey Through Your Mind</title>
+<title>Nexus Prime — Sci-Fi Dating Sim</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;user-select:none}
-body{background:#000010;color:#00ffff;font-family:'Courier New',monospace;overflow:hidden;width:100vw;height:100vh}
+body{background:#06060f;color:#d0d8e8;font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;overflow:hidden;width:100vw;height:100vh}
 #starfield{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0}
-#scanlines{position:fixed;top:0;left:0;width:100%;height:100%;z-index:99;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.06) 2px,rgba(0,0,0,.06) 4px)}
+#scanlines{position:fixed;top:0;left:0;width:100%;height:100%;z-index:99;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.035) 3px,rgba(0,0,0,.035) 6px)}
 #game{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1}
 .screen{position:absolute;top:0;left:0;width:100%;height:100%;display:none;flex-direction:column;align-items:center;justify-content:center}
 .screen.active{display:flex}
-@keyframes pulse-glow{0%,100%{text-shadow:0 0 10px #00ffff,0 0 20px #00ffff,0 0 40px #00ffff}50%{text-shadow:0 0 20px #00ffff,0 0 60px #00ffff,0 0 100px #00ffff}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@keyframes node-pulse{0%,100%{box-shadow:0 0 8px currentColor}50%{box-shadow:0 0 20px currentColor,0 0 40px currentColor}}
-@keyframes ring-out{0%{transform:translate(-50%,-50%) scale(1);opacity:.5}100%{transform:translate(-50%,-50%) scale(2.2);opacity:0}}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-@keyframes spin-slow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* Animations */
+@keyframes pulse-glow{0%,100%{text-shadow:0 0 10px currentColor,0 0 20px currentColor}50%{text-shadow:0 0 20px currentColor,0 0 50px currentColor,0 0 80px currentColor}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInLeft{from{opacity:0;transform:translateX(-15px)}to{opacity:1;transform:translateX(0)}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
 .fade-in{animation:fadeIn .4s ease-out}
-.btn{background:transparent;border:2px solid #00ffff;color:#00ffff;padding:11px 28px;font-family:'Courier New',monospace;font-size:15px;cursor:pointer;text-transform:uppercase;letter-spacing:3px;transition:all .25s;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%)}
-.btn:hover{background:rgba(0,255,255,.15);box-shadow:0 0 18px #00ffff;transform:scale(1.04)}
-.btn-purple{border-color:#bf5fff;color:#bf5fff}
-.btn-purple:hover{background:rgba(191,95,255,.15);box-shadow:0 0 18px #bf5fff}
-.btn-green{border-color:#00ff88;color:#00ff88}
-.btn-green:hover{background:rgba(0,255,136,.15);box-shadow:0 0 18px #00ff88}
-.btn-gold{border-color:#ffd700;color:#ffd700}
-.btn-gold:hover{background:rgba(255,215,0,.15);box-shadow:0 0 18px #ffd700}
-/* TITLE */
-#screen-title{text-align:center;gap:16px}
-.title-ship{font-size:52px;animation:float 3s ease-in-out infinite;margin-bottom:8px}
-.title-logo{font-size:58px;font-weight:bold;letter-spacing:8px;animation:pulse-glow 2.5s ease-in-out infinite;color:#00ffff}
-.title-sub{font-size:15px;color:#7fffff;letter-spacing:5px;margin-bottom:4px}
-.title-ver{font-size:11px;color:#305050;letter-spacing:2px;margin-bottom:36px}
-/* INTRO */
-#screen-intro{padding:40px}
-.intro-panel{background:rgba(0,15,35,.92);border:1px solid #00ffff;padding:36px 40px;max-width:680px;box-shadow:0 0 30px rgba(0,255,255,.2),inset 0 0 20px rgba(0,255,255,.04)}
-.intro-hdr{font-size:11px;color:#00ff88;letter-spacing:3px;margin-bottom:16px}
-.aria-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(191,95,255,.15);border:1px solid #bf5fff;padding:5px 12px;margin-bottom:18px}
-.aria-dot{width:7px;height:7px;background:#bf5fff;border-radius:50%;animation:blink .8s step-end infinite}
-.intro-body{font-size:14px;line-height:2;color:#a0d0e0}
-.intro-body .hl{color:#00ffff}
-/* HUB */
+.fade-in-left{animation:fadeInLeft .5s ease-out}
+
+/* Buttons */
+.btn{background:transparent;border:2px solid #e091c0;color:#e091c0;padding:11px 28px;font-family:inherit;font-size:14px;cursor:pointer;text-transform:uppercase;letter-spacing:3px;transition:all .25s;border-radius:2px}
+.btn:hover{background:rgba(224,145,192,.15);box-shadow:0 0 18px rgba(224,145,192,.4);transform:scale(1.03)}
+.btn-cyan{border-color:#4fc3f7;color:#4fc3f7}
+.btn-cyan:hover{background:rgba(79,195,247,.12);box-shadow:0 0 18px rgba(79,195,247,.4)}
+.btn-sm{font-size:11px;padding:6px 16px;letter-spacing:2px}
+
+/* ===== TITLE ===== */
+#screen-title{text-align:center;gap:14px}
+.title-station{font-size:48px;animation:float 3.5s ease-in-out infinite}
+.title-name{font-size:52px;font-weight:bold;letter-spacing:6px;color:#e091c0;animation:pulse-glow 2.5s ease-in-out infinite}
+.title-sub{font-size:16px;color:#a08098;letter-spacing:5px;margin-bottom:2px}
+.title-tag{font-size:11px;color:#504050;letter-spacing:2px;margin-bottom:32px}
+
+/* ===== HUB (Station Map) ===== */
 #screen-hub{flex-direction:column;gap:0}
-.hub-bar{width:100%;padding:13px 28px;background:rgba(0,8,25,.95);border-bottom:1px solid rgba(0,255,255,.2);display:flex;justify-content:space-between;align-items:center}
-.hub-title-txt{font-size:13px;letter-spacing:4px;color:#00ffff}
-.hub-sub-txt{font-size:9px;color:#304040;letter-spacing:2px;margin-top:3px}
-.crystal-ctr{display:flex;align-items:center;gap:10px;font-size:13px}
-.hub-body{flex:1;display:flex;width:100%;overflow:hidden}
-.brain-map{flex:1;position:relative;display:flex;align-items:center;justify-content:center}
-.brain-vis{position:relative;width:480px;height:380px}
-.brain-blob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:370px;height:270px;border-radius:50% 50% 38% 38% / 58% 58% 42% 42%;background:radial-gradient(ellipse,rgba(0,25,70,.65) 0%,rgba(0,8,35,.35) 100%);border:1px solid rgba(0,255,255,.18);box-shadow:0 0 40px rgba(0,150,255,.08),inset 0 0 50px rgba(0,80,200,.08)}
-.rnode{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:transform .2s}
-.rnode:hover{transform:translate(-50%,-50%) scale(1.1)}
-.rnode-orb{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid;position:relative;animation:node-pulse 3s ease-in-out infinite}
-.rnode-ring{position:absolute;top:50%;left:50%;width:58px;height:58px;border-radius:50%;border:1px solid;animation:ring-out 3s ease-out infinite;pointer-events:none}
-.rnode-lbl{font-size:9px;letter-spacing:1px;margin-top:5px;text-align:center;white-space:nowrap;line-height:1.4}
-.orb-mem{background:rgba(20,60,200,.3);border-color:#4488ff;color:#4488ff}
-.orb-emo{background:rgba(200,20,20,.3);border-color:#ff5050;color:#ff5050}
-.orb-cmd{background:rgba(0,160,80,.3);border-color:#00ff88;color:#00ff88}
-.orb-drm{background:rgba(140,30,220,.3);border-color:#bf5fff;color:#bf5fff}
-.orb-slf{background:rgba(200,160,0,.3);border-color:#ffd700;color:#ffd700}
-.orb-done{opacity:.45;filter:grayscale(.6)}
-.aria-side{width:270px;padding:18px;background:rgba(0,8,25,.95);border-left:1px solid rgba(191,95,255,.3);display:flex;flex-direction:column;gap:14px}
-.aria-side-hdr{display:flex;align-items:center;gap:10px;padding-bottom:13px;border-bottom:1px solid rgba(191,95,255,.25)}
-.aria-ava{width:38px;height:38px;border-radius:50%;background:rgba(191,95,255,.15);border:2px solid #bf5fff;display:flex;align-items:center;justify-content:center;font-size:18px}
-.aria-nm{font-size:11px;color:#bf5fff;letter-spacing:3px}
-.aria-st{font-size:8px;color:#7050af}
-.aria-msg{font-size:12px;color:#b0a0cc;line-height:1.9}
-.hub-prog{margin-top:auto}
-.prog-lbl{font-size:9px;color:#506070;letter-spacing:2px;margin-bottom:7px}
-.prog-bar{height:3px;background:rgba(0,255,255,.08);border-radius:2px;overflow:hidden}
-.prog-fill{height:100%;background:linear-gradient(90deg,#00ffff,#bf5fff);transition:width .5s ease}
-.prog-txt{font-size:9px;color:#304040;margin-top:5px;letter-spacing:1px}
-/* REGION */
-#screen-region{flex-direction:column}
-.reg-bar{width:100%;padding:12px 26px;background:rgba(0,8,25,.97);border-bottom:1px solid rgba(0,255,255,.15);display:flex;align-items:center;gap:18px}
-.reg-name{font-size:19px;font-weight:bold;letter-spacing:3px}
-.reg-sub{font-size:10px;color:#506070;letter-spacing:2px}
-.reg-body{flex:1;display:flex;overflow:hidden}
-.scene-area{flex:1;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:30px}
-.scene-bg{position:absolute;top:0;left:0;right:0;bottom:0}
-.scene-nodes{position:relative;display:flex;gap:44px;align-items:center;z-index:1}
-.snode{display:flex;flex-direction:column;align-items:center;gap:9px;cursor:pointer;transition:transform .2s}
-.snode:hover{transform:scale(1.08)}
-.snode-orb{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;border:2px solid;transition:box-shadow .3s;position:relative}
-.snode-num{position:absolute;top:-7px;right:-7px;width:19px;height:19px;border-radius:50%;background:#000;border:1px solid currentColor;font-size:9px;line-height:19px;text-align:center}
-.snode-lbl{font-size:9px;letter-spacing:1px;text-align:center;line-height:1.5}
-.snode-done-txt{font-size:8px;color:#3a6a3a;letter-spacing:1px}
-.snode-explored .snode-orb{opacity:.55}
-.info-panel{width:340px;background:rgba(0,8,25,.97);border-left:1px solid rgba(0,255,255,.15);display:flex;flex-direction:column}
-.info-body{flex:1;padding:22px;overflow-y:auto}
-.info-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:10px;opacity:.35}
-.info-empty-ico{font-size:44px}
-.info-empty-txt{font-size:11px;letter-spacing:2px}
-.info-tag{font-size:10px;letter-spacing:3px;margin-bottom:10px}
-.info-title{font-size:19px;font-weight:bold;margin-bottom:13px;line-height:1.3}
-.info-text{font-size:13px;line-height:1.95;color:#9fbfd0}
-.info-text strong{color:#00ffff}
-.fact-box{border-left:3px solid #00ffff;padding:9px 13px;margin:14px 0;font-size:12px;color:#70afc0;line-height:1.75;background:rgba(0,255,255,.04)}
-.fact-lbl{font-size:9px;letter-spacing:2px;margin-bottom:5px}
-.info-foot{padding:13px 22px;border-top:1px solid rgba(0,255,255,.1)}
-.nodes-prog-txt{font-size:10px;color:#506070;letter-spacing:1px;margin-bottom:9px}
-.collect-btn{width:100%;padding:11px;background:rgba(255,215,0,.08);border:2px solid #ffd700;color:#ffd700;font-family:'Courier New',monospace;font-size:12px;letter-spacing:2px;cursor:pointer;text-transform:uppercase;transition:all .25s;display:none}
-.collect-btn.show{display:block}
-.collect-btn:hover{background:rgba(255,215,0,.22);box-shadow:0 0 16px rgba(255,215,0,.4)}
-/* CODEX */
-#screen-codex{flex-direction:column}
-.codex-bar{padding:18px 36px;background:rgba(0,8,25,.97);border-bottom:1px solid rgba(191,95,255,.25);display:flex;align-items:center;justify-content:space-between;width:100%}
-.codex-grid{flex:1;padding:30px 36px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;align-content:start}
-.ccard{background:rgba(0,15,40,.8);border:1px solid rgba(0,255,255,.15);padding:18px;border-radius:2px;transition:border-color .2s}
-.ccard.locked{opacity:.28;filter:grayscale(1)}
-.ccard-ico{font-size:28px;margin-bottom:8px}
-.ccard-title{font-size:13px;font-weight:bold;margin-bottom:6px;letter-spacing:1px}
-.ccard-desc{font-size:11px;color:#607080;line-height:1.65}
-/* VICTORY */
-#screen-victory{text-align:center;gap:18px}
-.vic-star{font-size:52px;animation:spin-slow 5s linear infinite;display:inline-block}
-.vic-title{font-size:50px;font-weight:bold;letter-spacing:6px;color:#ffd700;animation:pulse-glow 2s ease-in-out infinite}
-.vic-sub{font-size:14px;letter-spacing:3px;color:#a0c0d0}
-.vic-msg{max-width:600px;font-size:14px;line-height:2;color:#8090a0;margin:6px 0}
-/* NOTIF */
-#notif{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:rgba(0,8,25,.97);border:1px solid #ffd700;color:#ffd700;padding:10px 28px;font-size:13px;letter-spacing:2px;z-index:200;display:none;box-shadow:0 0 20px rgba(255,215,0,.4)}
+.hub-top{width:100%;padding:12px 24px;background:rgba(6,6,20,.96);border-bottom:1px solid rgba(224,145,192,.2);display:flex;justify-content:space-between;align-items:center}
+.hub-loc-title{font-size:13px;letter-spacing:4px;color:#e091c0}
+.hub-loc-sub{font-size:9px;color:#504050;letter-spacing:2px;margin-top:2px}
+.hub-stats{display:flex;gap:20px;align-items:center;font-size:12px;color:#7080a0}
+.hub-main{flex:1;display:flex;width:100%;overflow:hidden}
+.station-map{flex:1;position:relative;display:flex;align-items:center;justify-content:center}
+.station-visual{position:relative;width:600px;height:420px}
+.station-bg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:480px;height:300px;border-radius:50% 50% 45% 45% / 55% 55% 45% 45%;background:radial-gradient(ellipse,rgba(30,15,50,.7) 0%,rgba(10,5,25,.4) 100%);border:1px solid rgba(224,145,192,.12);box-shadow:0 0 40px rgba(224,145,192,.06),inset 0 0 40px rgba(100,50,150,.06)}
+.loc-node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:transform .2s}
+.loc-node:hover{transform:translate(-50%,-50%) scale(1.08)}
+.loc-orb{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;border:2px solid;position:relative;transition:box-shadow .3s}
+.loc-orb:hover{box-shadow:0 0 22px currentColor!important}
+.loc-lbl{font-size:9px;letter-spacing:1px;margin-top:5px;text-align:center;line-height:1.4}
+.loc-char{font-size:7px;letter-spacing:1px;opacity:.5;margin-top:1px}
+
+/* Sidebar - relationship panel */
+.rel-panel{width:260px;padding:16px;background:rgba(6,6,20,.96);border-left:1px solid rgba(224,145,192,.15);display:flex;flex-direction:column;gap:12px;overflow-y:auto}
+.rel-hdr{font-size:11px;letter-spacing:3px;padding-bottom:10px;border-bottom:1px solid rgba(224,145,192,.15)}
+.rel-card{background:rgba(20,15,35,.6);border:1px solid rgba(255,255,255,.06);padding:10px;border-radius:3px;cursor:pointer;transition:border-color .2s}
+.rel-card:hover{border-color:rgba(224,145,192,.3)}
+.rel-card-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.rel-ava{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;border:1.5px solid}
+.rel-name{font-size:12px;font-weight:600;letter-spacing:1px}
+.rel-species{font-size:8px;opacity:.4;letter-spacing:1px}
+.rel-bar-bg{height:3px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.rel-bar-fill{height:100%;border-radius:2px;transition:width .5s ease}
+.rel-bar-label{display:flex;justify-content:space-between;font-size:8px;opacity:.4;margin-top:3px;letter-spacing:1px}
+.rel-tip{margin-top:auto;font-size:10px;color:#504060;line-height:1.7;font-style:italic}
+
+/* ===== LOCATION SCREEN ===== */
+#screen-location{flex-direction:column}
+.loc-bar{width:100%;padding:10px 22px;background:rgba(6,6,20,.97);border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:16px}
+.loc-scene-name{font-size:17px;font-weight:600;letter-spacing:2px}
+.loc-scene-sub{font-size:9px;opacity:.4;letter-spacing:2px}
+.loc-scene-area{flex:1;position:relative;display:flex;flex-direction:column}
+.loc-bg{position:absolute;top:0;left:0;right:0;bottom:0;z-index:0}
+.loc-portrait-area{flex:1;display:flex;align-items:center;justify-content:center;z-index:1;position:relative}
+.char-portrait{display:flex;flex-direction:column;align-items:center;gap:10px;animation:fadeIn .6s ease-out}
+.char-portrait-circle{width:140px;height:140px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:64px;border:3px solid;box-shadow:0 0 30px rgba(0,0,0,.5)}
+.char-portrait-name{font-size:22px;font-weight:bold;letter-spacing:3px}
+.char-portrait-title{font-size:10px;letter-spacing:2px;opacity:.5}
+.char-mood{font-size:11px;font-style:italic;opacity:.6;margin-top:2px}
+
+/* Dialogue box */
+.dialogue-area{z-index:2;background:rgba(6,6,20,.95);border-top:1px solid rgba(255,255,255,.1);padding:0}
+.dialogue-speaker{padding:10px 24px 0;display:flex;align-items:center;gap:8px}
+.dialogue-speaker-dot{width:8px;height:8px;border-radius:50%}
+.dialogue-speaker-name{font-size:11px;font-weight:600;letter-spacing:2px}
+.dialogue-text{padding:8px 24px 14px;font-size:14px;line-height:1.8;color:#c0c8d8;min-height:50px}
+.dialogue-choices{padding:0 24px 16px;display:flex;flex-direction:column;gap:8px}
+.choice-btn{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);color:#d0d0e0;padding:10px 18px;font-family:inherit;font-size:13px;cursor:pointer;text-align:left;border-radius:3px;transition:all .2s;display:flex;align-items:center;gap:10px;line-height:1.5}
+.choice-btn:hover{background:rgba(224,145,192,.1);border-color:rgba(224,145,192,.35);color:#fff;transform:translateX(4px)}
+.choice-letter{font-size:10px;font-weight:bold;letter-spacing:1px;opacity:.5;min-width:18px}
+.choice-btn.best:hover{border-color:rgba(255,100,150,.5);box-shadow:0 0 10px rgba(255,100,150,.15)}
+.dialogue-continue{padding:8px 24px 16px}
+
+/* Affection popup */
+#affection-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:200;display:none;text-align:center;pointer-events:none}
+.aff-popup-inner{animation:heartbeat .6s ease-out;font-size:28px;font-weight:bold;text-shadow:0 0 20px currentColor}
+
+/* Notification */
+#notif{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:rgba(6,6,20,.97);border:1px solid;padding:9px 26px;font-size:12px;letter-spacing:2px;z-index:200;display:none;border-radius:2px}
+
+/* Date Scene */
+.date-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(6,6,20,.92);z-index:5;display:flex;align-items:center;justify-content:center}
+.date-card{max-width:550px;background:rgba(15,10,30,.95);border:1px solid rgba(224,145,192,.25);padding:32px 36px;border-radius:4px;box-shadow:0 0 40px rgba(224,145,192,.1);animation:fadeIn .6s ease-out}
+.date-title{font-size:18px;font-weight:bold;letter-spacing:3px;margin-bottom:14px}
+.date-text{font-size:14px;line-height:2;color:#b0a8c0}
+.date-actions{margin-top:22px;display:flex;gap:12px;justify-content:flex-end}
+
 ::-webkit-scrollbar{width:3px}
 ::-webkit-scrollbar-track{background:rgba(0,0,0,.2)}
-::-webkit-scrollbar-thumb{background:rgba(0,255,255,.25);border-radius:2px}
+::-webkit-scrollbar-thumb{background:rgba(224,145,192,.2);border-radius:2px}
 </style>
 </head>
 <body>
 <canvas id="starfield"></canvas>
 <div id="scanlines"></div>
 <div id="notif"></div>
+<div id="affection-popup"><div class="aff-popup-inner" id="aff-popup-inner"></div></div>
 <div id="game">
 
 <!-- TITLE -->
 <div id="screen-title" class="screen active">
-  <div class="title-ship">🚀</div>
-  <div class="title-logo">NEURAL ODYSSEY</div>
-  <div class="title-sub">JOURNEY THROUGH YOUR MIND</div>
-  <div class="title-ver">SCI-FI PSYCHOLOGY ADVENTURE &nbsp;|&nbsp; AGE 14+</div>
-  <button class="btn" onclick="startIntro()">LAUNCH MISSION</button>
-  <button class="btn btn-purple" onclick="openCodex('title')" style="margin-top:10px">NEURAL CODEX</button>
+  <div class="title-station">🛸</div>
+  <div class="title-name">NEXUS PRIME</div>
+  <div class="title-sub">A SCI-FI DATING SIM</div>
+  <div class="title-tag">ROMANCE AMONG THE STARS &nbsp;|&nbsp; DIALOGUE-DRIVEN</div>
+  <button class="btn" onclick="startGame()">BEGIN STORY</button>
+</div>
+
+<!-- NAME ENTRY -->
+<div id="screen-name" class="screen">
+  <div style="background:rgba(6,6,20,.92);border:1px solid rgba(224,145,192,.25);padding:36px 44px;max-width:420px;text-align:center;border-radius:4px">
+    <div style="font-size:14px;letter-spacing:3px;color:#e091c0;margin-bottom:18px">ENTER YOUR NAME, NAVIGATOR</div>
+    <input type="text" id="player-name-input" value="Alex" maxlength="20" style="background:rgba(255,255,255,.05);border:1px solid rgba(224,145,192,.3);color:#fff;padding:10px 16px;font-size:16px;font-family:inherit;text-align:center;width:100%;border-radius:2px;outline:none;letter-spacing:2px" onfocus="this.select()">
+    <div style="margin-top:22px"><button class="btn" onclick="confirmName()">CONFIRM</button></div>
+  </div>
 </div>
 
 <!-- INTRO -->
 <div id="screen-intro" class="screen">
-  <div class="intro-panel">
-    <div class="intro-hdr">&gt; INCOMING TRANSMISSION // CLASSIFIED</div>
-    <div class="aria-badge"><div class="aria-dot"></div><span style="font-size:10px;color:#bf5fff;letter-spacing:2px">A.R.I.A // ONLINE</span></div>
-    <div id="intro-lines" class="intro-body"></div>
-    <div style="display:flex;gap:14px;justify-content:flex-end;margin-top:26px">
-      <button class="btn btn-purple" onclick="showHub()" style="font-size:11px;padding:7px 18px">SKIP</button>
-      <button class="btn" id="intro-btn" onclick="nextIntroLine()" disabled>NEXT &gt;</button>
+  <div style="background:rgba(6,6,20,.92);border:1px solid rgba(224,145,192,.2);padding:32px 38px;max-width:640px;border-radius:4px">
+    <div style="font-size:10px;color:#4fc3f7;letter-spacing:3px;margin-bottom:14px">&gt; STATION LOG // PERSONAL ENTRY</div>
+    <div id="intro-text" style="font-size:14px;line-height:2.1;color:#a0a8c0"></div>
+    <div style="margin-top:24px;display:flex;justify-content:flex-end">
+      <button class="btn" id="intro-btn" onclick="advanceIntro()">NEXT &gt;</button>
     </div>
   </div>
 </div>
 
-<!-- HUB -->
+<!-- HUB (Station Map) -->
 <div id="screen-hub" class="screen">
-  <div class="hub-bar">
+  <div class="hub-top">
     <div>
-      <div class="hub-title-txt">// MINDVERSE NAVIGATION MAP</div>
-      <div class="hub-sub-txt">SELECT A NEURAL REGION TO EXPLORE</div>
+      <div class="hub-loc-title">// NEXUS PRIME — STATION MAP</div>
+      <div class="hub-loc-sub">SELECT A LOCATION TO VISIT</div>
     </div>
-    <div class="crystal-ctr">
-      <span style="font-size:18px">💎</span>
-      <span><span id="hub-xtals">0</span> / 5 INSIGHT CRYSTALS</span>
-      <button class="btn btn-purple" onclick="openCodex('hub')" style="font-size:10px;padding:5px 14px;margin-left:16px">CODEX</button>
+    <div class="hub-stats">
+      <span>DAY <span id="hub-day">1</span></span>
+      <button class="btn btn-sm btn-cyan" onclick="showScreen('title')" style="margin-left:8px">MENU</button>
     </div>
   </div>
-  <div class="hub-body">
-    <div class="brain-map">
-      <div class="brain-vis">
-        <div class="brain-blob"></div>
-        <div class="rnode" style="top:28%;left:24%" onclick="enterRegion('memory')">
-          <div style="position:relative"><div class="rnode-orb orb-mem" id="orb-memory" style="animation-delay:0s">🧠</div><div class="rnode-ring" style="border-color:#4488ff;animation-delay:0s"></div></div>
-          <div class="rnode-lbl" style="color:#4488ff">MEMORY<br>ARCHIVES</div>
+  <div class="hub-main">
+    <div class="station-map">
+      <div class="station-visual">
+        <div class="station-bg"></div>
+        <div class="loc-node" style="top:25%;left:22%" onclick="goLocation('engineering')">
+          <div class="loc-orb" style="background:rgba(255,107,107,.2);border-color:#ff6b6b;color:#ff6b6b;box-shadow:0 0 10px rgba(255,107,107,.3)">🔧</div>
+          <div class="loc-lbl" style="color:#ff6b6b">ENGINEERING<br>BAY</div>
+          <div class="loc-char" style="color:#ff6b6b">Lyra Chen</div>
         </div>
-        <div class="rnode" style="top:28%;left:76%" onclick="enterRegion('emotion')">
-          <div style="position:relative"><div class="rnode-orb orb-emo" id="orb-emotion" style="animation-delay:.7s">❤️</div><div class="rnode-ring" style="border-color:#ff5050;animation-delay:.7s"></div></div>
-          <div class="rnode-lbl" style="color:#ff5050">EMOTION<br>CORE</div>
+        <div class="loc-node" style="top:22%;left:78%" onclick="goLocation('lounge')">
+          <div class="loc-orb" style="background:rgba(100,181,246,.2);border-color:#64b5f6;color:#64b5f6;box-shadow:0 0 10px rgba(100,181,246,.3)">🌐</div>
+          <div class="loc-lbl" style="color:#64b5f6">DIPLOMATIC<br>LOUNGE</div>
+          <div class="loc-char" style="color:#64b5f6">Zara'vyn</div>
         </div>
-        <div class="rnode" style="top:52%;left:50%" onclick="enterRegion('command')">
-          <div style="position:relative"><div class="rnode-orb orb-cmd" id="orb-command" style="animation-delay:1.4s">⚡</div><div class="rnode-ring" style="border-color:#00ff88;animation-delay:1.4s"></div></div>
-          <div class="rnode-lbl" style="color:#00ff88">COMMAND<br>BRIDGE</div>
+        <div class="loc-node" style="top:50%;left:50%" onclick="goLocation('bar')">
+          <div class="loc-orb" style="background:rgba(79,195,247,.2);border-color:#4fc3f7;color:#4fc3f7;box-shadow:0 0 10px rgba(79,195,247,.3)">🍸</div>
+          <div class="loc-lbl" style="color:#4fc3f7">STELLAR<br>BAR</div>
+          <div class="loc-char" style="color:#4fc3f7">Mira Solace</div>
         </div>
-        <div class="rnode" style="top:76%;left:30%" onclick="enterRegion('dream')">
-          <div style="position:relative"><div class="rnode-orb orb-drm" id="orb-dream" style="animation-delay:2.1s">🌌</div><div class="rnode-ring" style="border-color:#bf5fff;animation-delay:2.1s"></div></div>
-          <div class="rnode-lbl" style="color:#bf5fff">DREAM<br>NEBULA</div>
+        <div class="loc-node" style="top:75%;left:28%" onclick="goLocation('hangar')">
+          <div class="loc-orb" style="background:rgba(255,152,0,.2);border-color:#ff9800;color:#ff9800;box-shadow:0 0 10px rgba(255,152,0,.3)">🚀</div>
+          <div class="loc-lbl" style="color:#ff9800">HANGAR<br>BAY</div>
+          <div class="loc-char" style="color:#ff9800">Nova Reyes</div>
         </div>
-        <div class="rnode" style="top:76%;left:70%" onclick="enterRegion('self')">
-          <div style="position:relative"><div class="rnode-orb orb-slf" id="orb-self" style="animation-delay:2.8s">⭐</div><div class="rnode-ring" style="border-color:#ffd700;animation-delay:2.8s"></div></div>
-          <div class="rnode-lbl" style="color:#ffd700">SELF<br>MATRIX</div>
+        <div class="loc-node" style="top:75%;left:72%" onclick="goLocation('lab')">
+          <div class="loc-orb" style="background:rgba(206,147,216,.2);border-color:#ce93d8;color:#ce93d8;box-shadow:0 0 10px rgba(206,147,216,.3)">🔬</div>
+          <div class="loc-lbl" style="color:#ce93d8">RESEARCH<br>LAB</div>
+          <div class="loc-char" style="color:#ce93d8">Dr. Kira'leth</div>
         </div>
       </div>
     </div>
-    <div class="aria-side">
-      <div class="aria-side-hdr">
-        <div class="aria-ava">🤖</div>
-        <div><div class="aria-nm">A.R.I.A</div><div class="aria-st">Artificial Research Intelligence Assistant</div></div>
-      </div>
-      <div class="aria-msg" id="aria-msg">Welcome, Neural Navigator.<br><br>Your <span style="color:#00ffff">PsycheShip</span> is ready. Five neural districts await in the <span style="color:#00ffff">MindVerse</span>.<br><br>Each region holds an <span style="color:#ffd700">Insight Crystal</span>. Scan all three nodes in a region to unlock it.<br><br>Click a glowing node on the brain map to begin.</div>
-      <div class="hub-prog">
-        <div class="prog-lbl">MIND MAPPING PROGRESS</div>
-        <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
-        <div class="prog-txt"><span id="prog-count">0</span> OF 5 REGIONS MAPPED</div>
-      </div>
+    <div class="rel-panel">
+      <div class="rel-hdr" style="color:#e091c0">💕 RELATIONSHIPS</div>
+      <div id="rel-cards"></div>
+      <div class="rel-tip" id="rel-tip">Visit locations to meet characters. Choose your words carefully — they'll remember.</div>
     </div>
   </div>
 </div>
 
-<!-- REGION -->
-<div id="screen-region" class="screen">
-  <div class="reg-bar">
-    <button class="btn" onclick="showHub()" style="font-size:10px;padding:6px 14px">&lt; BACK</button>
+<!-- LOCATION / DIALOGUE SCREEN -->
+<div id="screen-location" class="screen">
+  <div class="loc-bar">
+    <button class="btn btn-sm" onclick="showHub()" style="border-color:#888;color:#888">&lt; STATION MAP</button>
     <div>
-      <div class="reg-name" id="reg-name">LOADING</div>
-      <div class="reg-sub" id="reg-sub">Neural District</div>
-    </div>
-    <div style="margin-left:auto;font-size:12px;color:#506070"><span id="reg-xtal-ctr">0</span>/5 💎</div>
-  </div>
-  <div class="reg-body">
-    <div class="scene-area">
-      <div class="scene-bg" id="scene-bg"></div>
-      <div class="scene-nodes" id="scene-nodes"></div>
-    </div>
-    <div class="info-panel">
-      <div class="info-body" id="info-body">
-        <div class="info-empty">
-          <div class="info-empty-ico">🔍</div>
-          <div class="info-empty-txt">CLICK A NODE TO SCAN</div>
-        </div>
-      </div>
-      <div class="info-foot">
-        <div class="nodes-prog-txt" id="nodes-prog-txt">NODES SCANNED: 0 / 3</div>
-        <button class="collect-btn" id="collect-btn" onclick="collectCrystal()">💎 COLLECT INSIGHT CRYSTAL</button>
-      </div>
+      <div class="loc-scene-name" id="loc-name">ENGINEERING BAY</div>
+      <div class="loc-scene-sub" id="loc-sub">Deck 4 // Maintenance Wing</div>
     </div>
   </div>
-</div>
-
-<!-- CODEX -->
-<div id="screen-codex" class="screen">
-  <div class="codex-bar">
-    <div>
-      <div style="font-size:19px;letter-spacing:4px;color:#bf5fff">NEURAL CODEX</div>
-      <div style="font-size:9px;color:#604090;margin-top:3px;letter-spacing:2px">PSYCHOLOGICAL DISCOVERIES — SCAN NODES TO UNLOCK</div>
-    </div>
-    <button class="btn btn-purple" id="codex-back-btn" onclick="returnFromCodex()">RETURN</button>
-  </div>
-  <div class="codex-grid" id="codex-grid"></div>
-</div>
-
-<!-- VICTORY -->
-<div id="screen-victory" class="screen">
-  <div class="vic-star">✨</div>
-  <div class="vic-title">MIND MAPPED!</div>
-  <div class="vic-sub">ALL 5 INSIGHT CRYSTALS COLLECTED</div>
-  <div class="vic-msg">Outstanding work, Neural Navigator! You have fully charted the <strong style="color:#00ffff">MindVerse</strong>.<br><br>
-  You now understand <strong style="color:#4488ff">Memory</strong>, <strong style="color:#ff5050">Emotions</strong>, <strong style="color:#00ff88">Decision Making</strong>, the <strong style="color:#bf5fff">Unconscious Mind</strong>, and your own <strong style="color:#ffd700">Identity</strong>.<br><br>
-  Psychology is the map of the mind — and you are holding it.</div>
-  <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center">
-    <button class="btn" onclick="showHub()">EXPLORE MORE</button>
-    <button class="btn btn-purple" onclick="openCodex('victory')">VIEW CODEX</button>
-    <button class="btn btn-green" onclick="restartGame()">NEW JOURNEY</button>
+  <div class="loc-scene-area">
+    <div class="loc-bg" id="loc-bg"></div>
+    <div class="loc-portrait-area" id="portrait-area"></div>
+    <div class="dialogue-area" id="dialogue-area"></div>
   </div>
 </div>
 
 </div>
 <script>
-// ─── STARFIELD ───────────────────────────────────────────────────────────────
-const cvs = document.getElementById('starfield');
-const ctx = cvs.getContext('2d');
-cvs.width = window.innerWidth; cvs.height = window.innerHeight;
-const stars = Array.from({length:220},()=>({
-  x:Math.random()*cvs.width, y:Math.random()*cvs.height,
-  r:Math.random()*1.4+.2, sp:Math.random()*.35+.08, op:Math.random()
-}));
-(function animStars(){
-  ctx.fillStyle='#000010'; ctx.fillRect(0,0,cvs.width,cvs.height);
-  stars.forEach(s=>{
-    ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-    ctx.fillStyle=`rgba(190,215,255,${s.op})`; ctx.fill();
-    s.op+=((Math.random()-.5)*.06); s.op=Math.max(.05,Math.min(1,s.op));
-    s.y+=s.sp; if(s.y>cvs.height){s.y=0;s.x=Math.random()*cvs.width;}
-  });
-  requestAnimationFrame(animStars);
-})();
-window.addEventListener('resize',()=>{cvs.width=window.innerWidth;cvs.height=window.innerHeight;});
+// ─── STARFIELD ───
+const cvs=document.getElementById('starfield'),ctx=cvs.getContext('2d');
+cvs.width=innerWidth;cvs.height=innerHeight;
+const stars=Array.from({length:180},()=>({x:Math.random()*cvs.width,y:Math.random()*cvs.height,r:Math.random()*1.3+.2,sp:Math.random()*.25+.05,op:Math.random()}));
+(function anim(){ctx.fillStyle='#06060f';ctx.fillRect(0,0,cvs.width,cvs.height);stars.forEach(s=>{ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(180,200,240,${s.op})`;ctx.fill();s.op+=(Math.random()-.5)*.04;s.op=Math.max(.05,Math.min(1,s.op));s.y+=s.sp;if(s.y>cvs.height){s.y=0;s.x=Math.random()*cvs.width;}});requestAnimationFrame(anim)})();
+addEventListener('resize',()=>{cvs.width=innerWidth;cvs.height=innerHeight});
 
-// ─── GAME STATE ───────────────────────────────────────────────────────────────
-const G = {
-  crystals: 0,
-  collected: new Set(),
-  explored: {},   // regionId -> Set of nodeIndexes
-  curRegion: null,
-  prevScreen: 'hub'
+// ─── GAME STATE ───
+const G={
+  playerName:'Alex',
+  day:1,
+  affection:{lyra:0,zara:0,nova:0,kira:0,mira:0},
+  stage:{lyra:0,zara:0,nova:0,kira:0,mira:0},  // which conversation stage (0,1,2,3=date)
+  curChar:null,
+  curLoc:null
 };
 
-// ─── REGIONS DATA ────────────────────────────────────────────────────────────
-const REGIONS = {
-  memory: {
-    title:'MEMORY ARCHIVES', sub:'Hippocampus Zone // Neural District 01',
-    color:'#4488ff', bg:'radial-gradient(ellipse at center,rgba(0,25,100,.82) 0%,rgba(0,8,40,.93) 100%)',
-    nodes:[
-      { ico:'📚', lbl:'TYPES OF\nMEMORY', color:'#4488ff',
-        tag:'MEMORY SYSTEMS', title:'The Three Vaults of Memory',
-        body:`Your brain stores information in <strong>three distinct memory systems</strong> — each with its own purpose.<br><br>
-<strong>Episodic Memory</strong> holds personal experiences. Your first day at a new school, a holiday, an embarrassing moment — all stored as mental "episodes" complete with emotions and context.<br><br>
-<strong>Semantic Memory</strong> stores facts and general knowledge. Capitals of countries, scientific definitions, how words are spelled. No personal context needed — just pure information.<br><br>
-<strong>Procedural Memory</strong> remembers how to do things — riding a bike, typing, playing an instrument. Once encoded, it runs automatically, even without conscious thought.`,
-        fact:`MIND FACT: You have about <strong>2.5 petabytes</strong> of storage capacity in your long-term memory — enough to hold about 3 million hours of TV. Yet you forget most of a dream within 10 minutes of waking. Your hippocampus is selective about what gets archived.`},
-      { ico:'⚡', lbl:'HOW MEMORIES\nFORM', color:'#4488ff',
-        tag:'MEMORY FORMATION', title:'Encoding Your Reality',
-        body:`Memory creation happens in three stages that work together like a filing system:<br><br>
-<strong>1. Encoding</strong> — Your brain converts sensory input (sights, sounds, smells) into neural signals. Attention is the key: if you're not focused, information often fails to encode properly.<br><br>
-<strong>2. Storage</strong> — Memories are physically written into neural networks through a process called <strong>long-term potentiation</strong>. Emotional experiences get stronger storage — the amygdala tags emotional events as "important."<br><br>
-<strong>3. Retrieval</strong> — Remembering is an active reconstruction, not a playback. Each time you recall something, your brain slightly rewrites it based on your current state and new information.`,
-        fact:`PSYCHOLOGICAL INSIGHT: Memories are <strong>reconstructive, not reproductive</strong>. Psychologist Elizabeth Loftus proved that false memories can be implanted just by asking questions in leading ways. This is why eyewitness testimony can be unreliable — we don't record reality like a camera. We interpret and rebuild it.`},
-      { ico:'🔑', lbl:'MEMORY\nHACKS', color:'#4488ff',
-        tag:'MEMORY ENHANCEMENT', title:'Hacking Your Brain\'s Filing System',
-        body:`Psychologists have discovered techniques that dramatically improve memory:<br><br>
-<strong>Spaced Repetition</strong> — Reviewing material at increasing intervals (1 day, 3 days, 1 week, 2 weeks) is far more effective than cramming. Each retrieval strengthens the neural pathway.<br><br>
-<strong>The Method of Loci</strong> — Mentally place information at specific spots in a familiar location (your home). Walk through it to recall. Ancient Greek orators memorized hours-long speeches this way.<br><br>
-<strong>Chunking</strong> — Breaking information into meaningful groups. Phone numbers, credit cards, and passwords are easier to remember as chunks: 867-5309 vs 8675309.<br><br>
-<strong>Elaborative Encoding</strong> — Connecting new facts to things you already know. The more connections, the more "hooks" for retrieval.`,
-        fact:`THE MAGIC NUMBER: Psychologist George Miller discovered that working memory — your mental scratchpad — holds about <strong>7 items (±2)</strong> at once. This is why phone numbers were designed to be 7 digits. Beyond that, information starts dropping out unless you chunk it.`}
+// ─── CHARACTERS ───
+const CHARS={
+  lyra:{
+    id:'lyra',name:'Lyra Chen',species:'Human',title:'Chief Engineer',
+    color:'#ff6b6b',emoji:'👩‍🔧',
+    location:'engineering',
+    locName:'ENGINEERING BAY',locSub:'Deck 4 // Maintenance Wing',
+    bg:'radial-gradient(ellipse at center,rgba(80,20,20,.7) 0%,rgba(20,5,10,.9) 100%)',
+    scenes:[
+      { // Stage 0 - First Meeting
+        intro:{speaker:'lyra',text:"*looks up from a mess of wires and sparking circuitry*\n\nOh. Fresh transfer. You must be the new navigator they sent over. I'm Lyra — I keep this tin can from blowing itself to pieces.\n\n*wipes grease-stained hands on her jumpsuit*\n\nTry not to touch anything. Everything in here is either fragile, expensive, or about to explode."},
+        choices:[
+          {text:"I promise I won't touch anything... unless you want me to.",pts:15,reply:"*raises an eyebrow, the corner of her mouth twitching*\n\nSmooth. Real smooth. Most new people just look terrified.\n\n*turns back to her work but you catch a small smile*\n\nAlright, Navigator. You might be less boring than I expected."},
+          {text:"Nice to meet you, Lyra. I'm looking forward to working together.",pts:8,reply:"*nods, examining you for a moment*\n\nPolite. Okay. We'll see if you still feel that way when I wake you up at 0300 for an emergency hull breach.\n\nBut yeah... welcome aboard."},
+          {text:"Has anything actually exploded recently?",pts:3,reply:"*deadpan stare*\n\nTwice. This week.\n\n*goes back to her wiring without another word*\n\n...Don't worry about it."}
+        ]
+      },
+      { // Stage 1
+        intro:{speaker:'lyra',text:"*spots you and actually smiles*\n\nWell well. You came back. Most people avoid Engineering after my warm welcome.\n\n*gestures at a complex array of holographic schematics*\n\nI've got a coolant regulator acting up on Deck 7. It's a two-person job. Wanna come with? I could use someone to hold my... tools.\n\n*meets your eyes with a challenging look*"},
+        choices:[
+          {text:"Lead the way. I'd follow you into an airlock.",pts:15,reply:"*laughs — a real one, warm and surprised*\n\nThat might be the most dangerously romantic thing anyone's ever said on a space station.\n\n*grabs a toolkit and hands you a flashlight, her fingers lingering on yours*\n\nAlright, come on. Let's see if you're as brave as you talk."},
+          {text:"Happy to help. What do you need me to do?",pts:8,reply:"*tosses you a toolkit*\n\nJust keep up and hand me things when I ask. I'll do the complicated parts.\n\n*pauses at the door*\n\n...Thanks for volunteering, though. Seriously. Most people don't."},
+          {text:"Is it dangerous?",pts:2,reply:"*sighs*\n\nEverything out here is dangerous. That's kind of the point.\n\n*grabs her tools*\n\nCome on, I'll try to keep you alive."}
+        ]
+      },
+      { // Stage 2
+        intro:{speaker:'lyra',text:"*it's late. The engine room hums quietly around you. Lyra sits on a steel crate, her hair down for once, the blue light of the reactor reflecting in her eyes*\n\nYou know what I like about engines? They're honest. If something's broken, they tell you. No games, no guessing.\n\n*looks at you*\n\nPeople should be that honest.\n\n*her voice softens*\n\nSo... why do you keep coming down here? It's not for the ambiance."},
+        choices:[
+          {text:"Because you're the most interesting person on this station. And the most beautiful. And I don't care if that's forward.",pts:20,reply:"*her breath catches slightly. She's quiet for a long moment, looking at you with those dark, intelligent eyes*\n\nThat's... the most direct thing anyone's said to me in years.\n\n*she sets down her wrench and moves closer*\n\nI like direct.\n\n*her hand finds yours in the warm glow of the reactor*\n\nYou know... the observation deck is empty right now. Want to go look at the stars with me?"},
+          {text:"I enjoy your company, Lyra. You're real. That's rare.",pts:10,reply:"*she smiles — softer than you've ever seen from her*\n\nReal, huh? Most people just call me abrasive.\n\n*she bumps her shoulder against yours*\n\nYou're not so bad yourself, Navigator."},
+          {text:"I just like learning about engines.",pts:2,reply:"*she stares at you for a very long beat*\n\nThe engines.\n\n*picks up her wrench*\n\nRight. Sure. The engines.\n\n*there's something like disappointment in her voice*"}
+        ]
+      },
+      { // Stage 3 - Date
+        intro:{speaker:'lyra',text:"*the observation deck is bathed in starlight. The Andromeda arm stretches across the viewport like a river of diamonds. Lyra stands at the glass, the stars reflected in her eyes*\n\nI spend so much time buried in engine rooms that I forget how beautiful it is out here.\n\n*she turns to you, her expression open and vulnerable in a way you've never seen*\n\nThank you for getting me out of there. And for... being patient with me. I know I'm not easy.\n\n*she steps closer, her hand reaching for yours*"},
+        choices:[
+          {text:"*take her hand and pull her close* You're worth every spark and sarcastic comment.",pts:20,reply:"*she laughs softly, her face inches from yours, her eyes searching*\n\nYou know, for a navigator, you're surprisingly good at finding things that matter.\n\n*she closes the distance between you, her lips brushing yours gently at first, then pressing closer. The stars wheel silently behind her as the kiss deepens. Her hand slides up to the back of your neck*\n\n*when she finally pulls back, she's smiling — genuinely, completely*\n\nWell. That was better than fixing a hyperdrive.\n\n...Don't tell anyone I said that."},
+          {text:"You're easy to be patient with when the view is this good. And I don't mean the stars.",pts:12,reply:"*she blushes — actually blushes — and laughs*\n\nOkay. You win. That was a good line.\n\n*she leans her head against your shoulder, her hand tightening on yours*\n\nLet's just... stay here for a while. No engines, no emergencies. Just this."},
+          {text:"The view really is something.",pts:4,reply:"*she nods, looking back at the stars*\n\nYeah. It is.\n\n*she stands beside you in comfortable silence, close but not quite touching*\n\n...It's nice having someone to share it with."}
+        ]
+      }
     ]
   },
-  emotion: {
-    title:'EMOTION CORE', sub:'Amygdala Zone // Neural District 02',
-    color:'#ff5050', bg:'radial-gradient(ellipse at center,rgba(100,8,8,.85) 0%,rgba(40,0,8,.95) 100%)',
-    nodes:[
-      { ico:'🌊', lbl:'UNIVERSAL\nEMOTIONS', color:'#ff5050',
-        tag:'EMOTION THEORY', title:'The Language Every Human Speaks',
-        body:`Psychologist Paul Ekman traveled the world — including to isolated tribes with no contact with Western media — and found that <strong>six basic emotions are recognized universally</strong> by every culture:<br><br>
-<strong>😊 Happiness</strong> — reward, connection, achievement<br>
-<strong>😢 Sadness</strong> — loss, separation, the need for support<br>
-<strong>😡 Anger</strong> — threat to goals, perceived injustice<br>
-<strong>😨 Fear</strong> — physical or social danger detection<br>
-<strong>🤢 Disgust</strong> — protection from contamination or moral violation<br>
-<strong>😲 Surprise</strong> — unexpected events requiring rapid attention<br><br>
-Modern research by Dacher Keltner and others suggests humans experience <strong>27 distinct emotion categories</strong>, all blending from these foundations.`,
-        fact:`CROSS-CULTURAL DISCOVERY: A person from an isolated tribe in Papua New Guinea and a person from Tokyo will show the <strong>exact same facial muscle movements</strong> when experiencing fear. Emotions are encoded in human biology — not just learned from culture. You were born with this emotional language.`},
-      { ico:'⚠️', lbl:'FIGHT OR\nFLIGHT', color:'#ff5050',
-        tag:'STRESS RESPONSE', title:'Your Brain\'s Ancient Alarm System',
-        body:`When your brain detects a threat, your <strong>amygdala</strong> fires an emergency signal <em>before your conscious mind even processes what's happening</em>. This is called the Fight-or-Flight Response:<br><br>
-• <strong>Adrenaline and cortisol</strong> flood into your bloodstream<br>
-• Heart rate increases sharply to pump blood to muscles<br>
-• Breathing quickens to maximize oxygen intake<br>
-• Digestion shuts down (energy redirected to muscles)<br>
-• Pupils dilate for sharper vision<br>
-• Pain sensitivity temporarily decreases<br><br>
-This system evolved to help early humans <strong>survive physical threats</strong>. The problem: your brain activates the same system for social stress — a difficult exam, public speaking, or an argument — even though your body doesn't need to run or fight.`,
-        fact:`THE FREEZE RESPONSE: There's actually a <strong>third stress response</strong> beyond fight and flight — <strong>Freeze</strong>. Like a deer in headlights, the nervous system can shut down when a threat feels overwhelming. This explains why people "go blank" in panic. Some researchers add a fourth: <strong>Fawn</strong> — people-pleasing to avoid conflict.`},
-      { ico:'🧭', lbl:'EMOTIONAL\nINTELLIGENCE', color:'#ff5050',
-        tag:'EQ SCIENCE', title:'The Intelligence That Predicts Success',
-        body:`Psychologists Peter Salovey and John Mayer defined <strong>Emotional Intelligence (EQ)</strong> as a set of skills for working with emotions. Daniel Goleman then popularized it with four core abilities:<br><br>
-<strong>1. Perceiving Emotions</strong> — Reading feelings in faces, voices, body language, and art<br>
-<strong>2. Using Emotions</strong> — Channeling feelings to enhance creativity, focus, and problem solving<br>
-<strong>3. Understanding Emotions</strong> — Knowing why emotions arise, how they blend, and how they change over time<br>
-<strong>4. Managing Emotions</strong> — Regulating your own emotional state and helping others process theirs<br><br>
-High EQ predicts better relationships, mental health outcomes, leadership effectiveness, and even career success — sometimes more reliably than IQ.`,
-        fact:`THE MIRROR NEURON EFFECT: When you watch someone experience pain, the <strong>same neural regions activate in your brain</strong> as if you were in pain yourself. This "neural resonance" is the biological basis of empathy. You literally feel a fraction of what others feel. Empathy isn't just a feeling — it's a neurological event.`}
+  zara:{
+    id:'zara',name:"Zara'vyn",species:'Velorian',title:'Ambassador',
+    color:'#64b5f6',emoji:'👽',
+    location:'lounge',
+    locName:'DIPLOMATIC LOUNGE',locSub:'Upper Deck // Embassy Wing',
+    bg:'radial-gradient(ellipse at center,rgba(10,30,80,.7) 0%,rgba(5,10,35,.9) 100%)',
+    scenes:[
+      {
+        intro:{speaker:'zara',text:"*a tall figure with luminous blue-silver skin turns from the viewport. Her eyes are large, iridescent, shifting between violet and gold as she regards you. Bioluminescent markings trace elegant patterns along her neck and collarbone*\n\nAh. A human. How delightful.\n\n*her voice is musical, each word precisely chosen*\n\nI am Ambassador Zara'vyn of the Velorian Convergence. And you are the new navigator everyone is whispering about.\n\nTell me — what brings you to the diplomatic wing?"},
+        choices:[
+          {text:"Curiosity. I've never met a Velorian before, and I have to say... the reality far exceeds the rumors.",pts:15,reply:"*her luminescent markings pulse softly — a Velorian blush*\n\nFlattery from a human. How... unexpectedly pleasant.\n\n*she gestures to the seat across from her, her movements fluid and graceful*\n\nIn Velorian culture, we greet interesting strangers with an exchange of truths. You have shared yours — curiosity. Mine is this: I find humans fascinating. Especially bold ones.\n\nPlease, sit. Tell me about yourself."},
+          {text:"Just exploring the station. I'm trying to learn my way around.",pts:8,reply:"*she tilts her head — a gesture you'll come to recognize as amusement*\n\nExploring. Yes. Humans are quite good at that. Always moving, always seeking.\n\nWell, you have found the quietest corner of Nexus Prime. And me.\n\n*a slight smile*\n\nI suppose both could be worth returning to."},
+          {text:"I got lost, actually.",pts:3,reply:"*a musical laugh*\n\nLost. On a station with holographic directional signs every ten meters.\n\nHow charmingly improbable.\n\n*she returns to her viewport*\n\nWell, now you know where the lounge is. You may go."}
+        ]
+      },
+      {
+        intro:{speaker:'zara',text:"*she's reading from a floating holographic text, but looks up the moment you enter — as if she sensed you*\n\nNavigator. You return.\n\n*her bioluminescent markings glow softly brighter*\n\nI was just studying human poetry. Your species has a fascinating relationship with longing. You write about absence as if it were a presence.\n\n*she turns the holo toward you — it shows a love poem*\n\nTell me, do humans truly feel this way? This... ache for connection?"},
+        choices:[
+          {text:"We do. In fact, I think I'm starting to understand those poems better since meeting you.",pts:15,reply:"*her markings flare — a cascade of soft light traveling from her collarbone to her jaw. Her iridescent eyes widen*\n\nYou... you are remarkably direct for a species that communicates so much through subtext.\n\n*she sets the poetry aside and moves closer, her presence warm despite her cool skin*\n\nIn Velorian culture, when someone speaks this honestly, we respond in kind.\n\n*she reaches out and touches her fingertips to yours — a tingling warmth passes between you*\n\nI think of you when you are not here. That is my truth."},
+          {text:"We feel deeply. Poetry is how we process emotions we can't fully express any other way.",pts:8,reply:"*she nods slowly, genuinely moved*\n\nBeautiful. Your species compensates for its short lifespan with an extraordinary depth of feeling.\n\n*she looks at you with warmth*\n\nI would like to understand more. Will you read with me?"},
+          {text:"I guess some people do. I'm more of a science person.",pts:2,reply:"*a flicker of something — disappointment? — passes across her features*\n\nI see. A pragmatist.\n\n*she turns back to her reading*\n\nWell. Science has its own beauty, I suppose."}
+        ]
+      },
+      {
+        intro:{speaker:'zara',text:"*you find her on the observation balcony, alone. The nebula beyond the viewport casts her in shades of rose and violet. Her markings pulse slowly, rhythmically — you've learned this means she's contemplative*\n\nNavigator.\n\n*she doesn't turn, but you can hear the warmth in her voice*\n\nDo you know what Velorians do when they find someone whose presence feels like starlight?\n\n*she turns, her eyes luminous*\n\nWe stop pretending we don't want them to stay."},
+        choices:[
+          {text:"*step closer* Then stop pretending, Zara. I'm not going anywhere.",pts:20,reply:"*her breath catches — a sound like wind through crystal*\n\n*She reaches up, her cool fingers tracing the line of your jaw. Her bioluminescent markings ignite — cascading waves of soft light flowing across her skin like aurora borealis. In Velorian culture, this is the most intimate display of emotion*\n\nAmong my people, this light is called the 'soul bloom.' It only appears for someone who has touched the deepest part of us.\n\n*she presses her forehead to yours — a Velorian gesture of profound intimacy. Warmth radiates from the point of contact*\n\nYou are extraordinary, for any species.\n\n*she kisses you, softly, tasting like starlight and something entirely new*"},
+          {text:"Your culture sounds beautiful. I'd like to learn more about Velorian traditions.",pts:10,reply:"*she smiles gently, her markings glowing steady and warm*\n\nAlways the diplomat. But I see through you, Navigator. Your curiosity is not entirely academic.\n\n*she takes your hand*\n\nCome. Let me show you how Velorians watch the stars."},
+          {text:"That's a nice metaphor.",pts:2,reply:"*her light dims slightly*\n\nA metaphor.\n\n*she turns back to the viewport*\n\nYes. I suppose it could be taken that way."}
+        ]
+      },
+      {
+        intro:{speaker:'zara',text:"*her private quarters are unlike anything on the station — crystalline structures grow from surfaces, refracting the light into dancing rainbows. Soft Velorian music fills the air like a living thing*\n\n*Zara stands in a flowing iridescent gown that shifts colors with her movements*\n\nI asked you here because there is something I wish to share with you. A Velorian bonding ritual — the Exchange of Light.\n\n*her markings pulse warmly*\n\nTwo people share their innermost truths through touch. It requires absolute vulnerability.\n\n*she extends both hands to you*\n\nDo you trust me?"},
+        choices:[
+          {text:"*take her hands* Completely.",pts:20,reply:"*The moment your hands meet, her bioluminescence surges — brilliant cascading light flowing from her skin into yours and back again. You feel a rush of warmth, a dizzying sense of connection — flashes of her emotions washing through you: wonder, affection, desire, joy*\n\n*She gasps softly, feeling yours in return*\n\nYou feel so much... so intensely...\n\n*She pulls you closer, the light between you blending until you glow together. She kisses you deeply, the Exchange amplifying every sensation*\n\n*When you finally part, both breathless, trails of soft light still connect your fingertips*\n\nIn Velorian... there is no word for what you are to me. We will have to invent one."},
+          {text:"I trust you. Show me what this means to your people.",pts:12,reply:"*She takes your hands gently, and a soft warmth flows between you*\n\n*You see fragments of her feelings — warmth, curiosity, a deep affection that surprises you with its intensity*\n\n*She smiles, her eyes bright*\n\nNow you carry a piece of my light. And I carry yours.\n\n*she squeezes your hands*\n\nThank you for trusting me with this."},
+          {text:"What exactly happens during the ritual?",pts:4,reply:"*she lowers her hands with a patient smile*\n\nAlways seeking data before experience. So very human.\n\n*she explains the process in detail, but the moment has shifted from intimate to academic*\n\nPerhaps another time, when you are ready to simply... feel."}
+        ]
+      }
     ]
   },
-  command: {
-    title:'COMMAND BRIDGE', sub:'Prefrontal Cortex // Neural District 03',
-    color:'#00ff88', bg:'radial-gradient(ellipse at center,rgba(0,55,28,.85) 0%,rgba(0,18,8,.95) 100%)',
-    nodes:[
-      { ico:'🎯', lbl:'HOW WE\nDECIDE', color:'#00ff88',
-        tag:'DECISION SCIENCE', title:'The Two Systems of Your Mind',
-        body:`Nobel Prize-winning psychologist Daniel Kahneman identified <strong>two decision-making systems</strong> that operate in every human brain:<br><br>
-<strong>System 1 — Fast Thinking</strong><br>
-Automatic, intuitive, emotional. Runs constantly in the background. Decides in milliseconds based on pattern recognition, habit, and gut feeling. Controls most everyday decisions: reading a face, driving a familiar road, catching a ball.<br><br>
-<strong>System 2 — Slow Thinking</strong><br>
-Deliberate, analytical, logical. Requires conscious effort. Kicks in for complex problems: solving math, evaluating a major decision, learning something new. Drains mental energy quickly.<br><br>
-The catch: System 1 <em>feels</em> like System 2. You feel certain about fast intuitions even when they're wrong.`,
-        fact:`DECISION FATIGUE: Every decision you make — from what to wear to what to eat — depletes the same mental resource. As the day goes on, decision quality drops and people default to easier choices or inaction. This is why some highly productive people (like Barack Obama and Mark Zuckerberg) reduced their wardrobe choices — to protect cognitive resources for important decisions.`},
-      { ico:'🛑', lbl:'IMPULSE\nCONTROL', color:'#00ff88',
-        tag:'TEEN BRAIN SCIENCE', title:'Your Brain Is Still Under Construction',
-        body:`Here is something that changes how you see yourself: The <strong>prefrontal cortex</strong> — the brain region responsible for impulse control, planning, risk assessment, and considering consequences — <strong>does not fully mature until your mid-twenties</strong>.<br><br>
-This is not a flaw. It is evolution. The teenage brain is biologically optimized for:<br><br>
-• <strong>Exploration</strong> — trying new things and taking risks to gain experience<br>
-• <strong>Social sensitivity</strong> — increased focus on peers and social status<br>
-• <strong>Reward seeking</strong> — a more active dopamine system that makes rewards feel intense<br><br>
-During adolescence, decisions are driven more by the emotional limbic system than the logical prefrontal cortex. Knowing this gives you a superpower: you can <strong>pause and engage System 2</strong> when your emotions are pushing you toward a quick reaction.`,
-        fact:`THE MARSHMALLOW TEST: In a famous Stanford experiment, children who waited to eat one marshmallow (to receive two later) showed better life outcomes years later. But psychologist Tyler Watts' 2018 reanalysis revealed the key variable was not pure willpower — it was <strong>trust and environment</strong>. Kids from stable homes could wait because they trusted the promise would be kept. Impulse control is partly a skill, partly a sign of the world you grew up in.`},
-      { ico:'🔮', lbl:'PROBLEM\nSOLVING', color:'#00ff88',
-        tag:'COGNITIVE STRATEGIES', title:'How Great Minds Break Through',
-        body:`Cognitive psychologists have mapped the thinking patterns that lead to breakthroughs:<br><br>
-<strong>Divergent Thinking</strong> — Generating as many possible solutions as you can without judging them. This is creative brainstorming. The stranger the idea, the better — obvious answers block unusual ones.<br><br>
-<strong>Convergent Thinking</strong> — Evaluating options and selecting the best. This is analytical logic applied after divergent exploration.<br><br>
-<strong>Reframing</strong> — Changing how you define the problem itself. Many of history's greatest discoveries came not from working harder on the same problem, but from asking a completely different question.<br><br>
-<strong>Metacognition</strong> — "Thinking about your thinking." Observing your own reasoning process to catch errors. The most powerful cognitive skill of all.`,
-        fact:`THE AHA MOMENT: That sudden flash of insight — "Eureka!" — is a <strong>real neurological event</strong>. EEG and fMRI scans show a burst of high-frequency gamma waves in the brain's right hemisphere about <strong>300 milliseconds before</strong> the person consciously realizes the answer. Your brain solves the problem before "you" know it.`}
+  nova:{
+    id:'nova',name:'Nova Reyes',species:'Human',title:'Fighter Pilot',
+    color:'#ff9800',emoji:'👩‍✈️',
+    location:'hangar',
+    locName:'HANGAR BAY',locSub:'Deck 2 // Flight Operations',
+    bg:'radial-gradient(ellipse at center,rgba(60,30,0,.7) 0%,rgba(20,10,0,.9) 100%)',
+    scenes:[
+      {
+        intro:{speaker:'nova',text:"*a woman in a flight jacket drops from the cockpit of a sleek interceptor, landing with cat-like grace. Dark hair, confident stance, eyes that dare you to be interesting*\n\nHey! You're the new navigator, right? Finally, someone who might actually keep up.\n\n*extends a hand with a grip like iron*\n\nCaptain Nova Reyes. Best pilot on this station. Don't worry — that's not arrogance, it's just math.\n\n*grins*\n\nSo. You any good, or did they send me another desk jockey?"},
+        choices:[
+          {text:"Only one way to find out. Take me up and I'll prove it.",pts:15,reply:"*her eyes light up — literally, the hangar lights reflecting in them like fire*\n\nOh. Oh I like you.\n\n*she slaps the hull of her interceptor*\n\nMost people take one look at my flight record and find an excuse to be somewhere else. You just asked me to go faster.\n\n*leans against her ship, arms crossed, grinning*\n\nTomorrow. 0600. Don't eat breakfast — you'll regret it.\n\nThis is going to be fun."},
+          {text:"I'm solid. I graduated top of my class in astro-navigation.",pts:8,reply:"*nods approvingly*\n\nTop of your class. Good. I don't fly with amateurs.\n\n*pats her ship*\n\nWe'll see if your skills hold up when we're doing barrel rolls through an asteroid belt.\n\nWelcome to the hangar, Navigator."},
+          {text:"I mostly do charts and course plotting, actually.",pts:3,reply:"*visibly deflates*\n\nCharts. Course plotting.\n\n*sighs dramatically*\n\nOkay. We'll work on that. At least you're honest.\n\n*walks back toward her cockpit*\n\nCome back when you want some real excitement."}
+        ]
+      },
+      {
+        intro:{speaker:'nova',text:"*you find her running flight simulations, her body weaving in the holographic cockpit like a dancer. She spots you and kills the sim*\n\nHey, Navigator! Perfect timing. I need a co-pilot for a supply run to the Kessler Outpost. Route goes through the Shattered Straits — nasty asteroid field.\n\n*her eyes are blazing with excitement*\n\nMost people say no. Something about 'unacceptable risk profiles.'\n\n*she rolls her eyes*\n\nWhat do you say?"},
+        choices:[
+          {text:"If it means sitting next to you in a cockpit? I'd fly into a supernova.",pts:15,reply:"*she stares at you for a beat, then breaks into the biggest smile you've seen*\n\nDamn, Navigator. Where have you been hiding?\n\n*she pulls you toward the ship, her hand warm and strong around your wrist*\n\nStrap in tight. I fly close to things.\n\n*during the flight, in the quiet moments between asteroid dodges, you catch her glancing at you with something beyond adrenaline in her eyes*"},
+          {text:"Count me in. I've been wanting to test my skills.",pts:8,reply:"*pumps her fist*\n\nYes! Finally, someone with a spine.\n\n*tosses you a flight helmet*\n\nLet's make some memories, Navigator."},
+          {text:"How dangerous is it, exactly?",pts:2,reply:"*deflates slightly*\n\nLook... if I have to quantify the danger, you're already not the right co-pilot.\n\n*softens a little*\n\nBut I get it. Maybe next time."}
+        ]
+      },
+      {
+        intro:{speaker:'nova',text:"*after a breathtaking run through the Straits, you're both back in the hangar, adrenaline still buzzing. Nova is sitting on the wing of her ship, boots dangling, watching you with an uncharacteristically soft expression*\n\nYou know... I've had a lot of co-pilots. None of them ever matched my rhythm like that.\n\n*she's quieter than you've ever heard her*\n\nI don't slow down for anyone. Never have. But with you... I don't have to.\n\n*she looks at you directly*\n\nThat scares me a little."},
+        choices:[
+          {text:"*sit beside her on the wing* Being scared just means something matters. And you matter to me, Nova.",pts:20,reply:"*she goes very still. Then she exhales — a shaky breath, her tough exterior cracking for the first time*\n\nGod. You can't just say things like that. Not when I'm trying to be cool.\n\n*she leans into you, her head on your shoulder. Her hair smells like engine fuel and something sweet*\n\nYou know what, Navigator? I've broken the sound barrier in six different atmospheres. Pulled 12 Gs in a combat dive. But sitting here with you is the bravest thing I've done in years.\n\n*she tilts her face up and kisses you — fierce and tender at the same time, exactly like her*"},
+          {text:"You don't have to be scared. I'm not going anywhere.",pts:10,reply:"*she nods slowly, bumping your shoulder with hers*\n\nYeah. Okay. I'm holding you to that.\n\n*she sits with you in comfortable silence, watching the maintenance crew work below*\n\nThis is nice. Just... being still with someone."},
+          {text:"It was a great flight.",pts:2,reply:"*she waits for more. When it doesn't come, she nods*\n\nYeah. It was.\n\n*she hops off the wing*\n\nSame time next week?"}
+        ]
+      },
+      {
+        intro:{speaker:'nova',text:"*she leads you to a hidden spot she's found — a decommissioned observation dome at the very top of the station, off-limits and accessible only through maintenance shafts*\n\nI come here when I need to remember why I fly. Nobody knows about this place. Well... nobody did.\n\n*the dome is transparent, 360 degrees of unfiltered space. A binary star system paints everything in gold and crimson*\n\n*she turns to you, her jacket off, her walls down*\n\nI brought you here because I wanted you to see what I see. To feel what I feel when I'm up there.\n\n*her voice drops*\n\nFreedom. And now... something else I wasn't expecting."},
+        choices:[
+          {text:"*pull her close* Show me everything.",pts:20,reply:"*She steps into you without hesitation, her arms wrapping around your neck. When she kisses you, it's like breaking atmosphere — a moment of resistance and then sudden, breathless weightlessness*\n\n*Her hands slide into your hair. The binary stars cast shifting light across both of you. She pulls back just enough to whisper against your lips*\n\nYou make me feel like I'm flying even when my feet are on the ground. Nobody's ever done that.\n\n*She kisses you again, deeper, the gold light washing over you both. Her heartbeat is rapid against your chest — the fearless pilot, undone by something she can't outrun*\n\n*Later, wrapped together watching the stars turn, she laughs softly*\n\nI guess some destinations are worth slowing down for."},
+          {text:"Whatever you're feeling — I'm feeling it too.",pts:12,reply:"*she exhales with a relieved laugh*\n\nOkay. Good. Because I was about to get very embarrassed.\n\n*She takes your hand and pulls you to sit beside her, leaning against you as the stars rotate overhead*\n\nLet's just stay here for a while. The universe can wait."},
+          {text:"This is an amazing view.",pts:4,reply:"*she nods, looking out at the stars*\n\nYeah. It really is.\n\n*she sits beside you, close but separate, sharing the silence*"}
+        ]
+      }
     ]
   },
-  dream: {
-    title:'DREAM NEBULA', sub:'Unconscious Mind // Neural District 04',
-    color:'#bf5fff', bg:'radial-gradient(ellipse at center,rgba(50,0,80,.9) 0%,rgba(18,0,38,.97) 100%)',
-    nodes:[
-      { ico:'🌙', lbl:'WHAT ARE\nDREAMS?', color:'#bf5fff',
-        tag:'DREAM SCIENCE', title:'The Nightly Cinema of Your Mind',
-        body:`Dreams occur primarily during <strong>REM (Rapid Eye Movement) sleep</strong> — a stage where your brain is nearly as active as during wakefulness, but your body is temporarily paralyzed to prevent you from acting them out.<br><br>
-Scientists propose several functions for dreaming:<br><br>
-<strong>Memory Consolidation</strong> — Your sleeping brain replays and strengthens important memories from the day while clearing out unneeded data. This is one reason sleep improves test performance.<br><br>
-<strong>Emotional Processing</strong> — REM sleep helps process difficult emotions safely. People deprived of REM sleep become emotionally unstable faster.<br><br>
-<strong>Threat Simulation Theory</strong> — Psychologist Antti Revonsuo proposed that dreams evolved to rehearse responses to threats, giving us a low-stakes training ground for dangerous situations.<br><br>
-Dreams feel real because the brain's <strong>reality-checking prefrontal cortex is quieter</strong> during sleep.`,
-        fact:`SLEEP PARALYSIS: The same mechanism that paralyzes your body during REM sleep — to stop you acting out dreams — occasionally overlaps with waking consciousness. The result is <strong>sleep paralysis</strong>: you're awake but cannot move, and sometimes experience vivid hallucinations. Historically, cultures have explained this as demons or spirits. It is actually a brief neurological glitch.`},
-      { ico:'🌊', lbl:'UNCONSCIOUS\nMIND', color:'#bf5fff',
-        tag:'UNCONSCIOUS PSYCHOLOGY', title:'The Ocean Beneath the Surface',
-        body:`Sigmund Freud described the mind as an iceberg — and while modern psychology has updated many of his specific ideas, the core insight holds:<br><br>
-<strong>The Conscious Mind (tip above water)</strong> — What you are aware of right now: your thoughts, current perceptions, deliberate reasoning. Only a tiny fraction of total brain activity.<br><br>
-<strong>The Preconscious (just below the surface)</strong> — Memories and knowledge you can access when needed but aren't currently thinking about.<br><br>
-<strong>The Unconscious (vast deep below)</strong> — Automatic processes, emotional conditioning, implicit memories, and deeply held beliefs formed early in life — all influencing your behavior and feelings without you realizing it.<br><br>
-Modern neuroscience uses different terminology but confirms the same structure: <strong>most cognition happens below awareness</strong>.`,
-        fact:`THE STAGGERING SCALE: Researchers estimate that <strong>95% of brain activity is unconscious</strong>. Your nervous system processes about <strong>11 million bits of information per second</strong> from your senses — but your conscious mind handles only about <strong>40-50 bits</strong> of that. Everything else is processed, filtered, and acted upon silently, below awareness.`},
-      { ico:'👁️', lbl:'SELF-\nAWARENESS', color:'#bf5fff',
-        tag:'METACOGNITION', title:'The Mirror of the Mind',
-        body:`<strong>Self-awareness</strong> — the ability to observe your own thoughts, feelings, and behavior — is one of the most uniquely human cognitive abilities.<br><br>
-Organizational psychologist Tasha Eurich distinguishes two types:<br><br>
-<strong>Internal Self-Awareness</strong> — Understanding your own values, emotions, motivations, strengths, and weaknesses. Knowing <em>why</em> you feel or act the way you do.<br><br>
-<strong>External Self-Awareness</strong> — Accurately understanding how other people perceive you. Knowing how you come across.<br><br>
-Interestingly, these two types do not automatically go together. Research shows that <strong>people high in one type can be low in the other</strong>. True self-knowledge requires developing both.<br><br>
-<strong>Metacognition</strong> — thinking about your own thinking — is the engine of self-awareness.`,
-        fact:`THE MIRROR TEST: Only a few species recognize themselves in a mirror: humans (beginning at about 18 months), great apes, dolphins, elephants, magpies, and some fish. This "mirror self-recognition" is considered a marker of a sense of self. Newborn humans have no self-awareness at all — it develops gradually through childhood and continues evolving through your entire life.`}
+  kira:{
+    id:'kira',name:"Dr. Kira'leth",species:'Sylvari',title:'Xenobiologist',
+    color:'#ce93d8',emoji:'🧬',
+    location:'lab',
+    locName:'RESEARCH LAB',locSub:'Deck 6 // Science Wing',
+    bg:'radial-gradient(ellipse at center,rgba(40,10,60,.7) 0%,rgba(15,5,25,.9) 100%)',
+    scenes:[
+      {
+        intro:{speaker:'kira',text:"*a slender figure with shimmering iridescent skin — shifting between pale violet and soft green — is peering intently into a holographic microscope. Delicate, translucent filaments like gossamer threads frame her face where hair would be. She hasn't noticed you*\n\n*you clear your throat*\n\n*she startles, knocking over a sample tray with a musical clatter*\n\nOh! Oh no — I'm so sorry — I didn't — you're — you're the new navigator, aren't you?\n\n*her skin flushes a deeper violet — a Sylvari blush*\n\nI'm Dr. Kira'leth. I study alien biology. Which is — well, you're alien to me. Not that I want to study YOU. That would be — I mean —\n\n*she trails off, mortified*"},
+        choices:[
+          {text:"*smile warmly* You can study me any time you like, Doctor.",pts:15,reply:"*her entire face goes deep violet. The iridescent filaments on her head lift slightly — like a startled cat's fur*\n\nI — that's — you're — \n\n*she takes a breath and laughs, embarrassed but genuine*\n\nYou're teasing me. Humans do that when they... when they like someone, correct? I've read about it.\n\n*she's peeking at you through her lashes*\n\nI... wouldn't mind if you came back. For science. Or... other reasons."},
+          {text:"Don't worry about it. I'm clumsy too. Can I help you pick those up?",pts:8,reply:"*she blinks, surprised by the kindness*\n\nYou... yes. Thank you. That's very considerate.\n\n*as you both pick up samples, your hands briefly touch. Her skin is cool and impossibly soft. She pulls back quickly*\n\nSorry — Sylvari skin is quite sensitive to touch. It's not unpleasant, I just — it was unexpected.\n\n*she smiles shyly*\n\nThank you. Please come back any time."},
+          {text:"So what exactly are you researching?",pts:3,reply:"*visibly relieved to be on safe ground*\n\nOh! Cross-species biological compatibility factors. It's quite fascinating — \n\n*she launches into a detailed explanation, relaxing completely, forgetting her embarrassment in the joy of her subject*\n\n...I should let you go. You probably have navigator things to do."}
+        ]
+      },
+      {
+        intro:{speaker:'kira',text:"*she's arranged her lab more neatly this time — you suspect for your benefit. She's even wearing a slightly nicer lab coat*\n\nNavigator! I was hoping — I mean, I thought you might — \n\n*deep breath*\n\nI've been studying human biology and I have questions. Would you mind if I... scanned you? It's completely non-invasive.\n\n*she holds up a glowing device, her filaments swaying with nervous energy*\n\nStrictly scientific. I would need to stand quite close, though."},
+        choices:[
+          {text:"Stand as close as you need to. I don't mind at all.",pts:15,reply:"*she steps close — very close. You can smell something like night-blooming jasmine. The scanner hums softly as she moves it along your arm*\n\nFascinating... your heart rate just increased. Is that... normal?\n\n*she looks up at you, her face inches away, her luminous eyes wide*\n\nMine is doing the same thing. I don't think that's the scanner.\n\n*she doesn't step back*"},
+          {text:"Sure, go ahead. I'm happy to help with your research.",pts:8,reply:"*she scans you carefully, maintaining a professional distance that slowly, unconsciously shrinks*\n\nYour cellular structure is remarkable. Humans are so... warm.\n\n*she catches herself staring and looks away*\n\nThank you. This data will be very valuable."},
+          {text:"What kind of data are you collecting?",pts:3,reply:"*she explains in elaborate scientific detail, keeping a safe distance, the moment remaining firmly academic*\n\nThank you for your patience. I know biology lectures aren't everyone's idea of fun."}
+        ]
+      },
+      {
+        intro:{speaker:'kira',text:"*she's sitting in the bio-garden — a small greenhouse attached to the lab, filled with bioluminescent alien plants that glow in soft blues and purples. She's watching a flower slowly unfurl*\n\nI come here when the data gets overwhelming and I need to remember that life is more than numbers.\n\n*she sees you and her whole face lights up — literally, her skin shimmering*\n\nI've been thinking about something. In Sylvari culture, we bond through a sharing of biolight — our bodies literally illuminate together.\n\n*she looks at her glowing hands, then at you*\n\nI've never wanted to share my light with anyone who wasn't Sylvari before. But with you, I...\n\n*she can't finish*"},
+        choices:[
+          {text:"*gently take her hands* Then share it with me. I want to understand every part of who you are, Kira.",pts:20,reply:"*her eyes fill with luminous tears — they glow as they fall, like tiny stars*\n\nYou said my name. Not my title. Just... Kira.\n\n*she holds your hands and concentrates. Slowly, soft light begins to emanate from her skin, flowing into yours — a tingling warmth that carries with it fragments of emotion: wonder, tenderness, a cautious, blooming love*\n\n*she looks at your joined hands, both now softly glowing*\n\nOh. Oh, that's...\n\n*she leans forward and presses her lips to yours — tentatively at first, then with a sweetness that takes your breath away. Her filaments brush your face like silk*\n\nI have studied a thousand species across a hundred worlds. Nothing — nothing — prepared me for how you make me feel."},
+          {text:"That means a lot, Kira. I care about you too.",pts:10,reply:"*she smiles, wiping a glowing tear from her cheek*\n\nYou always know the right thing to say. It's very disarming.\n\n*she scoots closer to you among the bioluminescent flowers*\n\nCan we just sit here? Together? The plants are very calming.\n\n*she cautiously rests her head on your shoulder*"},
+          {text:"That's really interesting from a scientific perspective.",pts:1,reply:"*her light literally dims*\n\nScientific.\n\n*she nods, folding her hands in her lap*\n\nYes. I suppose it is.\n\n*she turns back to the flower, and you sense you've missed something important*"}
+        ]
+      },
+      {
+        intro:{speaker:'kira',text:"*She's invited you to the bio-garden after hours. The bioluminescent plants are in full bloom, casting the room in ethereal blue-violet light. She's wearing a flowing Sylvari garment that shimmers like a nebula*\n\nI want to show you something no human has ever seen.\n\n*she places her palm on a central flower, and the entire garden responds — every plant blooming simultaneously, creating a cathedral of living light*\n\n*she turns to you, braver than you've ever seen her, her whole body luminous*\n\nThis is what my world looks like. This is where I come from. And this...\n\n*she places her hand over your heart*\n\n...is where I want to be."},
+        choices:[
+          {text:"*wrap your arms around her* Then stay. Right here.",pts:20,reply:"*She melts into you, her bioluminescence surging in waves. The garden responds to her emotions — flowers opening, light intensifying, filling the space with warmth*\n\n*She kisses you with a tenderness that makes time stop. Her cool skin warms against yours. Her filaments caress your face as her hands grip your shirt. The kiss deepens and the garden blazes with light*\n\n*When she finally pulls back, the garden is glowing brighter than you've ever seen it*\n\nThe plants respond to Sylvari emotions.\n\n*she looks around at the blinding radiance and laughs, covering her face*\n\nWell. Now every botanist on the station is going to have questions.\n\n*she grins at you, radiant*\n\nWorth it."},
+          {text:"This is the most beautiful thing I've ever seen. You're the most beautiful person I've ever met.",pts:12,reply:"*she takes your hand, her skin shimmering as the garden glows around you*\n\nI spent my life studying life. But I never understood it until now.\n\n*she presses her forehead to yours, sharing a gentle warmth*\n\nThank you for seeing me. All of me."},
+          {text:"Your bioluminescence is truly remarkable.",pts:4,reply:"*she nods with a small, slightly sad smile*\n\nThank you. It is a defining trait of my species.\n\n*she lets the garden dim back to normal*\n\nShall I walk you back?"}
+        ]
+      }
     ]
   },
-  self: {
-    title:'SELF MATRIX', sub:'Identity Core // Neural District 05',
-    color:'#ffd700', bg:'radial-gradient(ellipse at center,rgba(60,40,0,.85) 0%,rgba(22,14,0,.95) 100%)',
-    nodes:[
-      { ico:'🌟', lbl:'PERSONALITY\nTRAITS', color:'#ffd700',
-        tag:'PERSONALITY SCIENCE', title:'The Five Dimensions of You',
-        body:`Decades of cross-cultural research produced the most evidence-backed model of personality: the <strong>Big Five (OCEAN)</strong>. Everyone falls on a spectrum for each trait:<br><br>
-<strong>O — Openness to Experience</strong><br>High: curious, creative, imaginative. Low: conventional, practical, routine-preferring.<br><br>
-<strong>C — Conscientiousness</strong><br>High: organized, disciplined, reliable. Low: flexible, spontaneous, sometimes careless.<br><br>
-<strong>E — Extraversion</strong><br>High: sociable, energized by people, assertive. Low: introverted, energized by solitude, reserved.<br><br>
-<strong>A — Agreeableness</strong><br>High: empathetic, cooperative, trusting. Low: competitive, skeptical, blunt.<br><br>
-<strong>N — Neuroticism</strong><br>High: emotionally reactive, anxious, moody. Low: calm, stable, resilient.`,
-        fact:`NO "BEST" PERSONALITY: Every Big Five trait has advantages in certain contexts. High neuroticism means greater sensitivity to problems — useful for detecting real threats. High disagreeableness drives scientists and lawyers to challenge assumptions. <strong>There is no ideal personality profile</strong>. Evolution preserved all trait combinations because each has value in different environments.`},
-      { ico:'🔄', lbl:'IDENTITY\n& STAGES', color:'#ffd700',
-        tag:'IDENTITY DEVELOPMENT', title:'Who Are You Becoming?',
-        body:`Developmental psychologist Erik Erikson proposed that humans grow through <strong>8 psychosocial stages</strong>, each centered on a key inner conflict that must be resolved.<br><br>
-At age 14, you are squarely in Stage 5: <strong>Identity vs. Role Confusion</strong> — arguably the most significant stage of psychological development.<br><br>
-During adolescence, your central psychological task is exploring and committing to:<br>
-• <strong>Values</strong> — What do you stand for?<br>
-• <strong>Beliefs</strong> — What do you think is true about life?<br>
-• <strong>Roles</strong> — What kind of person do you want to become?<br><br>
-Trying on different identities, questioning everything, and feeling uncertain is not confusion — it is <strong>healthy psychological development</strong>. This stage is supposed to feel unsettled.`,
-        fact:`IDENTITY MORATORIUM: Psychologist James Marcia described four identity statuses. <strong>"Moratorium"</strong> — actively exploring without yet committing — produces the healthiest long-term identity outcomes. Teens who commit too early without exploring (foreclosure) often experience identity crises in adulthood. The discomfort of searching is actually the work. Exploring <em>is</em> the answer.`},
-      { ico:'🚀', lbl:'GROWTH\nMINDSET', color:'#ffd700',
-        tag:'MINDSET PSYCHOLOGY', title:'Rewiring What You Believe About Yourself',
-        body:`Stanford psychologist Carol Dweck discovered that people hold one of two fundamental beliefs about intelligence and ability:<br><br>
-<strong>Fixed Mindset</strong> — "My abilities are fixed traits. I'm either smart or I'm not. Failure proves I'm not good enough. I should avoid challenges to protect my image."<br><br>
-<strong>Growth Mindset</strong> — "My abilities can be developed through effort and learning. Failure is information. Difficulty means I'm in the zone where growth happens."<br><br>
-What makes this finding extraordinary: simply teaching people about <strong>neuroplasticity</strong> — the fact that the brain physically grows new connections through learning — shifts them toward a growth mindset and improves performance.<br><br>
-The belief you hold about your own potential <strong>literally changes what your brain is capable of</strong>.`,
-        fact:`NEUROPLASTICITY IN ACTION: Every time you practice something difficult, neurons in your brain form new synaptic connections. The more you practice, the stronger and faster those connections become. <strong>"Neurons that fire together, wire together"</strong> (Donald Hebb, 1949). You are not born with a fixed brain. At a biological level, you are constantly rewriting yourself.`}
+  mira:{
+    id:'mira',name:'Mira Solace',species:'Half-Zenthari',title:'Bartender & Owner',
+    color:'#4fc3f7',emoji:'🍸',
+    location:'bar',
+    locName:'STELLAR BAR',locSub:'Central Deck // Recreation',
+    bg:'radial-gradient(ellipse at center,rgba(10,30,50,.8) 0%,rgba(5,10,20,.9) 100%)',
+    scenes:[
+      {
+        intro:{speaker:'mira',text:"*behind the bar stands a striking woman with warm bronze skin that carries a faint, shifting undertone of teal — her Zenthari heritage. Her eyes are amber with flecks of gold, and faint luminous freckles dot her cheekbones like a constellation*\n\n*she's shaking a cocktail with theatrical flair, catches your eye, and smiles — warm, knowing, immediate*\n\nNew face! My favorite kind. Welcome to the Stellar Bar — the only place on Nexus Prime where the drinks glow and the conversation matters.\n\n*slides a shimmering blue drink toward you*\n\nFirst one's on the house. I'm Mira. And you look like you have a story."},
+        choices:[
+          {text:"The story just got a lot more interesting. I didn't expect to meet someone like you on a space station.",pts:15,reply:"*she leans on the bar, chin in hand, those amber eyes dancing*\n\nSomeone like me? Honey, there's nobody like me. Half-human, half-Zenthari, all trouble.\n\n*she winks, her luminous freckles glowing slightly brighter*\n\nBut that's a good line. I'm keeping it.\n\n*she pours herself a drink and clinks it against yours*\n\nTo interesting stories. And the people who make them worth telling."},
+          {text:"Thanks for the drink. This place has a great vibe.",pts:8,reply:"*she beams with genuine pride*\n\nBuilt it from scratch. Three years ago this was a storage closet.\n\nNow it's the heart of the station. Everyone comes through here eventually.\n\n*she studies you*\n\nSomething tells me you'll be a regular."},
+          {text:"What's in this drink?",pts:3,reply:"*she lists ingredients with professional precision*\n\nNebula rum, crystallized starfruit, a dash of Zenthari spice — that's the glow.\n\n*perfectly friendly, perfectly bartender-professional*\n\nLet me know if you want another."}
+        ]
+      },
+      {
+        intro:{speaker:'mira',text:"*the bar is quiet tonight. Mira is wiping glasses, but she lights up when she sees you*\n\nMy favorite navigator! Usual spot?\n\n*she already has your drink ready*\n\nYou know, being half-Zenthari means I can sense emotions. Not read minds — nothing that invasive. Just... the color of feelings.\n\n*she looks at you with those golden eyes, more serious than usual*\n\nYours change when you walk in here. They get warmer.\n\n*she bites her lip*\n\nI probably shouldn't have told you that. Bartender-client confidentiality and all."},
+        choices:[
+          {text:"What color are they right now?",pts:15,reply:"*she holds your gaze, her voice dropping to something intimate*\n\nRight now? Deep gold. Edged with rose.\n\n*she swallows*\n\nThat's... that's what attraction looks like. Strong attraction.\n\n*her luminous freckles are glowing steadily now — her own tell*\n\nAnd if you're wondering — yes, mine are doing the same thing. That's what these are.\n\n*she touches her glowing cheekbone, then reaches across the bar and brushes your hand*\n\nGod, you're going to be trouble, aren't you?"},
+          {text:"I'm glad you told me. I like that you're honest.",pts:8,reply:"*she relaxes, smiling*\n\nHonesty is underrated. People come to bars to lie to themselves. I'd rather be real.\n\n*she refills your glass*\n\nYou're real too. I can tell. It's refreshing."},
+          {text:"That's a useful ability for a bartender.",pts:3,reply:"*she laughs, but it doesn't quite reach her eyes*\n\nYeah. Great for tips.\n\n*she moves on to serve another customer*"}
+        ]
+      },
+      {
+        intro:{speaker:'mira',text:"*it's after closing. She's asked you to stay behind. The bar lights are low, soft music playing — something bluesy and Zenthari, full of longing. She pours two drinks and comes around to your side of the bar for the first time*\n\n*she sits next to you, close. Her Zenthari freckles pulse gently with her heartbeat*\n\nCan I tell you something?\n\nI've served a thousand people on this station. Read a thousand emotions. But I always kept mine behind the bar.\n\n*she looks at you*\n\nYou make me want to come out from behind it."},
+        choices:[
+          {text:"*turn to face her fully* Then come out. I've been waiting for you on this side.",pts:20,reply:"*she laughs — half joy, half relief — and her freckles flare like tiny stars*\n\nYou always know exactly what to say.\n\n*she reaches up, fingers tracing your jaw, her touch warm with a faint electric tingle — the Zenthari biofield*\n\nI can feel your heartbeat through my fingertips. It's fast.\n\n*she leans in close, her lips brushing your ear*\n\nMine too.\n\n*she kisses you — slow, warm, tasting like Zenthari spice and honey. Her hand slides to the back of your neck. The bar's ambient lights flicker in sync with her glowing freckles*\n\n*she pulls back, breathless, laughing*\n\nOkay. That was worth three years of restraint."},
+          {text:"I care about you, Mira. You're more than just a bartender to me.",pts:10,reply:"*she smiles, and you see her eyes glisten*\n\nYou have no idea how long I've waited to hear someone say that.\n\n*she takes your hand, her thumb tracing circles on your palm*\n\nStay a while? I make better conversation than drinks. And my drinks are incredible."},
+          {text:"You're great at your job. People love this place.",pts:2,reply:"*she pauses, then nods with a professional smile*\n\nThanks. I work hard at it.\n\n*she finishes her drink and starts cleaning up*\n\nIt's getting late. I should close up."}
+        ]
+      },
+      {
+        intro:{speaker:'mira',text:"*she's taken you to the bar's hidden rooftop terrace — a small platform with two chairs, surrounded by the curve of the station's hull and an ocean of stars. Fairy lights she's strung herself cast warm gold across everything*\n\nI've never shown anyone this spot. It's mine. My little piece of the universe.\n\n*she turns to you, her hair loose, her freckles glowing steadily in the starlight*\n\nBut I want it to be ours.\n\n*she takes both your hands. The Zenthari biofield hums between you — warm, electric, intimate*\n\nI can feel everything you're feeling right now. And I want you to know...\n\n*her voice is barely above a whisper*\n\n...I'm feeling the same thing. All of it."},
+        choices:[
+          {text:"*pull her close, foreheads touching* Then stop sensing and start feeling. Just be here with me.",pts:20,reply:"*She exhales a shaking breath and closes the space between you. When she kisses you, the Zenthari biofield surges — a warm, electric pulse that resonates between your bodies like a shared heartbeat. You feel her joy, her desire, her tenderness, as real and vivid as your own*\n\n*The fairy lights flicker and the stars wheel overhead as she deepens the kiss, her hands in your hair, her body pressed against yours. The biofield makes every sensation doubled — you feel your own longing and hers, intertwined*\n\n*When you finally part, both breathless, her freckles are blazing like a constellation*\n\nI've read a million emotions behind that bar. But nothing — nothing — compares to what I feel right now.\n\n*she laughs, wiping tears from glowing cheeks*\n\nYou, Navigator, are the best thing that ever walked into my bar."},
+          {text:"This place is perfect. You're perfect.",pts:12,reply:"*she leans into you, wrapping your arms around her*\n\nI'm really not. But with you, I feel like I could be.\n\n*she rests her head against your chest, the biofield humming warm and content between you*\n\nLet's stay up here until the station cycles to dawn. I'll make us coffee."},
+          {text:"The fairy lights are a nice touch.",pts:4,reply:"*she laughs softly*\n\nThanks. Took me ages to wire them.\n\n*she sits beside you, companionably, watching the stars*\n\nGood night, Navigator."}
+        ]
+      }
     ]
   }
 };
 
-// ─── CODEX ENTRIES ───────────────────────────────────────────────────────────
-const CODEX = [
-  {r:'memory',n:0,ico:'📚',title:'Memory Systems',desc:'Episodic, semantic, and procedural memory — three ways your brain archives experience.'},
-  {r:'memory',n:1,ico:'⚡',title:'Memory Formation',desc:'Encoding → Storage → Retrieval. Memories are reconstructive, not a perfect playback.'},
-  {r:'memory',n:2,ico:'🔑',title:'Memory Enhancement',desc:'Spaced repetition, Method of Loci, chunking, and elaborative encoding.'},
-  {r:'emotion',n:0,ico:'🌊',title:'Universal Emotions',desc:"Ekman's 6 emotions recognized by every culture: happiness, sadness, anger, fear, disgust, surprise."},
-  {r:'emotion',n:1,ico:'⚠️',title:'Fight-or-Flight',desc:'The amygdala fires before conscious thought. Fight, flight, freeze, or fawn responses.'},
-  {r:'emotion',n:2,ico:'🧭',title:'Emotional Intelligence (EQ)',desc:'Perceiving, using, understanding, and managing emotions — EQ often predicts success more than IQ.'},
-  {r:'command',n:0,ico:'🎯',title:'System 1 vs System 2',desc:"Kahneman's fast (intuitive) and slow (analytical) thinking. Most errors come from System 1 when System 2 is needed."},
-  {r:'command',n:1,ico:'🛑',title:'Teen Brain Science',desc:'Prefrontal cortex (impulse control) finishes developing at ~25. Adolescence is optimized for exploration, not caution.'},
-  {r:'command',n:2,ico:'🔮',title:'Problem Solving Strategies',desc:'Divergent thinking, convergent thinking, reframing, and metacognition. The Aha! moment is a real gamma-wave event.'},
-  {r:'dream',n:0,ico:'🌙',title:'Dream Science',desc:'REM sleep consolidates memories, processes emotions, and may simulate threats. Sleep paralysis is a neurological glitch.'},
-  {r:'dream',n:1,ico:'🌊',title:'The Unconscious Mind',desc:"Freud's iceberg model. 95% of brain activity is unconscious — 11 million bits/sec processed below awareness."},
-  {r:'dream',n:2,ico:'👁️',title:'Self-Awareness',desc:'Internal (understanding yourself) vs External (how others see you). Metacognition is thinking about your own thinking.'},
-  {r:'self',n:0,ico:'🌟',title:'Big Five Personality (OCEAN)',desc:'Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism — the most evidence-backed personality model.'},
-  {r:'self',n:1,ico:'🔄',title:'Identity Development',desc:"Erikson's stages: at 14 you're in Identity vs Role Confusion — the most critical stage. Exploring IS the answer."},
-  {r:'self',n:2,ico:'🚀',title:'Growth Mindset',desc:"Dweck's fixed vs growth mindset. Neuroplasticity proves abilities can be developed. Neurons that fire together, wire together."}
-];
-
-// ─── INTRO ───────────────────────────────────────────────────────────────────
+// ─── INTRO SEQUENCE ───
 const INTRO_LINES = [
-  '&gt; NEURAL SCAN COMPLETE. Welcome, <span class="hl">Neural Navigator</span>.',
-  '&gt; I am <span class="hl">A.R.I.A</span> — Artificial Research Intelligence Assistant. I will guide your mission through the MindVerse.',
-  '&gt; The <span class="hl">MindVerse</span> is a navigable digital map of the human mind — your mind — rendered in deep space.',
-  '&gt; Five <span class="hl">neural districts</span> await exploration. Each holds an <span style="color:#ffd700">Insight Crystal</span> encoded with psychological wisdom.',
-  '&gt; To collect a crystal: enter a region and <span class="hl">scan all three nodes</span> within it.',
-  '&gt; Your mission: chart the full MindVerse, collect all five crystals, and unlock the secrets of your own psychology.',
-  '&gt; PsycheShip primed. Neural dive commencing. <span class="hl">Good luck, Navigator.</span>'
+  "Three months ago, I requested a transfer to the most remote outpost in charted space.",
+  "Nexus Prime. A deep-space station at the crossroads of human and alien territories. Population: 2,000. Species represented: 47.",
+  "I came here to navigate stars. Chart new routes through the void. Simple, clean, predictable work.",
+  "I didn't expect the people.",
+  "A chief engineer with a sharp tongue and a sharper mind. An alien ambassador whose skin glows when she speaks. A pilot who flies like she's daring the universe to catch her. A scientist who blushes in colors I've never seen. A bartender who can read emotions like sheet music.",
+  "My name is PLAYER_NAME. And the most interesting journey on this station isn't through the stars.",
+  "It's through the people who live among them."
 ];
 let introIdx = 0;
 
-function startIntro() {
+function startGame(){ showScreen('name'); }
+
+function confirmName(){
+  const v = document.getElementById('player-name-input').value.trim();
+  if(v) G.playerName = v;
   introIdx = 0;
-  document.getElementById('intro-lines').innerHTML = '';
+  document.getElementById('intro-text').innerHTML = '';
   showScreen('intro');
-  setTimeout(showNextIntroLine, 200);
+  showIntroLine();
 }
 
-function showNextIntroLine() {
-  const el = document.getElementById('intro-lines');
-  el.innerHTML += (introIdx > 0 ? '<br>' : '') + INTRO_LINES[introIdx];
+function showIntroLine(){
+  const el = document.getElementById('intro-text');
+  const line = INTRO_LINES[introIdx].replace('PLAYER_NAME', G.playerName);
+  el.innerHTML += (introIdx>0?'<br><br>':'') + `<span class="fade-in">${line}</span>`;
   introIdx++;
   const btn = document.getElementById('intro-btn');
-  btn.disabled = false;
-  if (introIdx >= INTRO_LINES.length) {
-    btn.textContent = 'BEGIN MISSION';
-    btn.onclick = showHub;
+  if(introIdx >= INTRO_LINES.length){
+    btn.textContent = 'BEGIN';
+    btn.onclick = ()=>showHub();
   } else {
     btn.textContent = 'NEXT >';
-    btn.onclick = nextIntroLine;
+    btn.onclick = advanceIntro;
   }
 }
 
-function nextIntroLine() {
-  document.getElementById('intro-btn').disabled = true;
-  setTimeout(showNextIntroLine, 100);
+function advanceIntro(){ showIntroLine(); }
+
+// ─── SCREEN MANAGEMENT ───
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
 }
 
-// ─── SCREEN MANAGEMENT ───────────────────────────────────────────────────────
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById('screen-' + id).classList.add('active');
-}
-
-function showHub() {
+function showHub(){
   refreshHub();
   showScreen('hub');
 }
 
-function refreshHub() {
-  document.getElementById('hub-xtals').textContent = G.crystals;
-  document.getElementById('prog-fill').style.width = (G.crystals / 5 * 100) + '%';
-  document.getElementById('prog-count').textContent = G.crystals;
-
-  // Grey completed orbs
-  ['memory','emotion','command','dream','self'].forEach(id => {
-    const orb = document.getElementById('orb-' + id);
-    if (G.collected.has(id)) orb.classList.add('orb-done');
-    else orb.classList.remove('orb-done');
-  });
-
-  // ARIA message by progress
-  const msgs = [
-    'Welcome, Neural Navigator.<br><br>Your <span style="color:#00ffff">PsycheShip</span> is ready. Five neural districts await in the <span style="color:#00ffff">MindVerse</span>.<br><br>Each region holds an <span style="color:#ffd700">Insight Crystal</span>. Scan all three nodes in a region to unlock it.<br><br>Click a glowing node on the brain map to begin.',
-    'First <span style="color:#ffd700">Insight Crystal</span> secured! Your neural map is expanding.<br><br>Psychology is not just theory — it is the manual for your own mind. Keep exploring, Navigator.',
-    'Two crystals collected! You are discovering how <span style="color:#00ffff">memory, emotion, and reason</span> are connected.<br><br>The MindVerse runs deep. Three regions remain.',
-    'Three crystals! You are more than halfway through the MindVerse.<br><br>Every discovery gives you a clearer view of how your mind actually works — and how to work with it, not against it.',
-    'Four crystals! One region remains.<br><br>You have uncovered memory, emotion, decisions, and the unconscious. The final piece of your mind awaits.',
-    'MISSION COMPLETE! All five <span style="color:#ffd700">Insight Crystals</span> collected.<br><br>You have fully charted the MindVerse. The science of <span style="color:#00ffff">psychology</span> is now in your hands. Use it wisely.'
-  ];
-  document.getElementById('aria-msg').innerHTML = msgs[Math.min(G.crystals, 5)];
-}
-
-// ─── REGION ──────────────────────────────────────────────────────────────────
-function enterRegion(id) {
-  const reg = REGIONS[id];
-  G.curRegion = id;
-  if (!G.explored[id]) G.explored[id] = new Set();
-
-  document.getElementById('reg-name').textContent = reg.title;
-  document.getElementById('reg-name').style.color = reg.color;
-  document.getElementById('reg-sub').textContent = reg.sub;
-  document.getElementById('reg-xtal-ctr').textContent = G.crystals;
-  document.getElementById('scene-bg').style.background = reg.bg;
-
-  renderNodes(id);
-  showInfoEmpty();
-  updateFooter(id);
-  showScreen('region');
-}
-
-function renderNodes(id) {
-  const reg = REGIONS[id];
-  const c = document.getElementById('scene-nodes');
-  c.innerHTML = '';
-  reg.nodes.forEach((nd, i) => {
-    const explored = G.explored[id].has(i);
-    const div = document.createElement('div');
-    div.className = 'snode' + (explored ? ' snode-explored' : '');
-    div.onclick = () => scanNode(id, i);
-    div.innerHTML = `
-      <div class="snode-orb" style="background:rgba(0,0,0,.45);border-color:${nd.color};color:${nd.color};box-shadow:0 0 ${explored?'4':'14'}px ${nd.color}">
-        ${nd.ico}
-        <div class="snode-num">${i+1}</div>
-      </div>
-      <div class="snode-lbl" style="color:${nd.color}">${nd.lbl.replace('\n','<br>')}</div>
-      ${explored ? '<div class="snode-done-txt">✓ SCANNED</div>' : ''}
-    `;
-    c.appendChild(div);
-  });
-}
-
-function scanNode(id, i) {
-  const reg = REGIONS[id];
-  const nd = reg.nodes[i];
-  G.explored[id].add(i);
-  renderNodes(id);
-
-  document.getElementById('info-body').innerHTML = `
-    <div class="fade-in">
-      <div class="info-tag" style="color:${reg.color}">&gt; ${nd.tag} // SCAN COMPLETE</div>
-      <div class="info-title" style="color:${nd.color}">${nd.title}</div>
-      <div class="info-text">${nd.body}</div>
-      <div class="fact-box" style="border-color:${reg.color}">
-        <div class="fact-lbl" style="color:${reg.color}">NEURAL INSIGHT</div>
-        ${nd.fact}
-      </div>
-    </div>`;
-  updateFooter(id);
-}
-
-function showInfoEmpty() {
-  document.getElementById('info-body').innerHTML = `
-    <div class="info-empty">
-      <div class="info-empty-ico">🔍</div>
-      <div class="info-empty-txt">CLICK A NODE TO SCAN</div>
-    </div>`;
-}
-
-function updateFooter(id) {
-  const total = REGIONS[id].nodes.length;
-  const done = G.explored[id] ? G.explored[id].size : 0;
-  const collected = G.collected.has(id);
-  document.getElementById('nodes-prog-txt').textContent =
-    collected ? '✓ INSIGHT CRYSTAL COLLECTED' : `NODES SCANNED: ${done} / ${total}`;
-  const btn = document.getElementById('collect-btn');
-  btn.className = 'collect-btn' + (!collected && done >= total ? ' show' : '');
-}
-
-function collectCrystal() {
-  const id = G.curRegion;
-  if (G.collected.has(id)) return;
-  G.collected.add(id);
-  G.crystals++;
-  document.getElementById('reg-xtal-ctr').textContent = G.crystals;
-  updateFooter(id);
-  showNotif('💎 INSIGHT CRYSTAL COLLECTED! (' + G.crystals + '/5)');
-  if (G.crystals >= 5) setTimeout(() => showScreen('victory'), 2200);
-}
-
-// ─── CODEX ───────────────────────────────────────────────────────────────────
-function openCodex(from) {
-  G.prevScreen = from;
-  renderCodex();
-  showScreen('codex');
-}
-
-function returnFromCodex() {
-  if (G.prevScreen === 'region') { enterRegion(G.curRegion); }
-  else if (G.prevScreen === 'victory') showScreen('victory');
-  else showHub();
-}
-
-function renderCodex() {
-  const grid = document.getElementById('codex-grid');
-  grid.innerHTML = '';
-  CODEX.forEach(entry => {
-    const unlocked = G.explored[entry.r] && G.explored[entry.r].has(entry.n);
-    const reg = REGIONS[entry.r];
+function refreshHub(){
+  document.getElementById('hub-day').textContent = G.day;
+  // Build relationship cards
+  const container = document.getElementById('rel-cards');
+  container.innerHTML = '';
+  Object.values(CHARS).forEach(ch=>{
+    const aff = G.affection[ch.id];
+    const stage = G.stage[ch.id];
+    const maxed = stage >= ch.scenes.length;
+    const label = aff <= 0 ? 'Stranger' : aff < 25 ? 'Acquaintance' : aff < 50 ? 'Friend' : aff < 75 ? 'Close' : 'Romantic';
     const card = document.createElement('div');
-    card.className = 'ccard' + (unlocked ? '' : ' locked');
-    card.style.borderColor = unlocked ? reg.color : 'rgba(0,255,255,.1)';
+    card.className = 'rel-card';
+    card.onclick = ()=> goLocation(ch.location);
     card.innerHTML = `
-      <div class="ccard-ico">${unlocked ? entry.ico : '🔒'}</div>
-      <div class="ccard-title" style="color:${unlocked ? reg.color : '#334'}">${unlocked ? entry.title : '??? LOCKED ???'}</div>
-      <div class="ccard-desc">${unlocked ? entry.desc : 'Explore this neural region to unlock.'}</div>
+      <div class="rel-card-top">
+        <div class="rel-ava" style="background:${ch.color}22;border-color:${ch.color};color:${ch.color}">${ch.emoji}</div>
+        <div>
+          <div class="rel-name" style="color:${ch.color}">${ch.name}</div>
+          <div class="rel-species">${ch.species} · ${ch.title}</div>
+        </div>
+      </div>
+      <div class="rel-bar-bg"><div class="rel-bar-fill" style="width:${Math.min(100,aff)}%;background:${ch.color}"></div></div>
+      <div class="rel-bar-label"><span>${label}</span><span>${maxed?'COMPLETE':'♥ '+aff}</span></div>
     `;
-    grid.appendChild(card);
+    container.appendChild(card);
   });
+  // Tip
+  const tips = [
+    "Visit locations to meet characters. The flirtier the choice, the more affection you earn.",
+    "Each character has 4 conversation stages. Build enough affection to unlock the next one.",
+    "Some characters are human, some are alien. Each has unique romance styles.",
+    "Keep visiting everyone — or focus on the one who captivates you most.",
+    "Unlocking all final scenes completes the game. Follow your heart."
+  ];
+  document.getElementById('rel-tip').textContent = tips[Math.min(G.day-1, tips.length-1)];
 }
 
-// ─── UTILITY ─────────────────────────────────────────────────────────────────
-function showNotif(msg) {
-  const n = document.getElementById('notif');
-  n.textContent = msg; n.style.display = 'block';
-  clearTimeout(window._notifTimer);
-  window._notifTimer = setTimeout(() => { n.style.display = 'none'; }, 3200);
+// ─── LOCATION / DIALOGUE ───
+function goLocation(locId){
+  // find which character is here
+  const ch = Object.values(CHARS).find(c=>c.location===locId);
+  if(!ch) return;
+  G.curChar = ch.id;
+  G.curLoc = locId;
+
+  document.getElementById('loc-name').textContent = ch.locName;
+  document.getElementById('loc-name').style.color = ch.color;
+  document.getElementById('loc-sub').textContent = ch.locSub;
+  document.getElementById('loc-bg').style.background = ch.bg;
+
+  // Portrait
+  const stage = G.stage[ch.id];
+  const maxed = stage >= ch.scenes.length;
+  const portraitArea = document.getElementById('portrait-area');
+  portraitArea.innerHTML = `
+    <div class="char-portrait">
+      <div class="char-portrait-circle" style="background:${ch.color}18;border-color:${ch.color};box-shadow:0 0 30px ${ch.color}33">${ch.emoji}</div>
+      <div class="char-portrait-name" style="color:${ch.color}">${ch.name}</div>
+      <div class="char-portrait-title">${ch.species} · ${ch.title}</div>
+      <div class="char-mood" style="color:${ch.color}">${maxed ? '♥ Story Complete' : 'Chapter '+(stage+1)+' of '+ch.scenes.length}</div>
+    </div>`;
+
+  // Dialogue
+  const dArea = document.getElementById('dialogue-area');
+  if(maxed){
+    dArea.innerHTML = `
+      <div class="dialogue-text" style="padding:20px 24px;text-align:center;color:${ch.color}">
+        You've shared everything with ${ch.name}. Your story together is written in the stars. ✨
+      </div>
+      <div class="dialogue-continue" style="text-align:center">
+        <button class="btn btn-sm" onclick="showHub()" style="border-color:${ch.color};color:${ch.color}">RETURN TO STATION</button>
+      </div>`;
+  } else {
+    const scene = ch.scenes[stage];
+    showDialogueIntro(ch, scene);
+  }
+  showScreen('location');
 }
 
-function restartGame() {
-  G.crystals = 0; G.collected = new Set(); G.explored = {}; G.curRegion = null;
+function showDialogueIntro(ch, scene){
+  const dArea = document.getElementById('dialogue-area');
+  const speakerName = scene.intro.speaker === 'lyra' ? ch.name :
+                      scene.intro.speaker === 'narrator' ? 'NARRATOR' : ch.name;
+
+  const formatted = scene.intro.text.replace(/\n/g,'<br>').replace(/\*([^*]+)\*/g,'<em style="color:#8890a0">$1</em>');
+
+  dArea.innerHTML = `
+    <div class="dialogue-speaker">
+      <div class="dialogue-speaker-dot" style="background:${ch.color}"></div>
+      <div class="dialogue-speaker-name" style="color:${ch.color}">${ch.name}</div>
+    </div>
+    <div class="dialogue-text fade-in">${formatted}</div>
+    <div class="dialogue-choices fade-in" id="choice-area">
+      ${scene.choices.map((c,i)=>`
+        <button class="choice-btn ${c.pts>=15?'best':''}" onclick="pickChoice(${i})">
+          <span class="choice-letter">${['A','B','C'][i]}</span>
+          <span>${c.text.replace(/\*([^*]+)\*/g,'<em>$1</em>')}</span>
+        </button>
+      `).join('')}
+    </div>`;
+}
+
+function pickChoice(idx){
+  const ch = CHARS[G.curChar];
+  const stage = G.stage[ch.id];
+  const scene = ch.scenes[stage];
+  const choice = scene.choices[idx];
+
+  // Apply affection
+  G.affection[ch.id] = Math.min(100, G.affection[ch.id] + choice.pts);
+  showAffectionPopup(choice.pts, ch.color);
+
+  // Show reply
+  const formatted = choice.reply.replace(/\n/g,'<br>').replace(/\*([^*]+)\*/g,'<em style="color:#8890a0">$1</em>');
+  const dArea = document.getElementById('dialogue-area');
+  dArea.innerHTML = `
+    <div class="dialogue-speaker">
+      <div class="dialogue-speaker-dot" style="background:${ch.color}"></div>
+      <div class="dialogue-speaker-name" style="color:${ch.color}">${ch.name}</div>
+    </div>
+    <div class="dialogue-text fade-in">${formatted}</div>
+    <div class="dialogue-continue" style="text-align:right">
+      <button class="btn btn-sm" onclick="endScene()" style="border-color:${ch.color};color:${ch.color}">CONTINUE</button>
+    </div>`;
+}
+
+function endScene(){
+  const ch = CHARS[G.curChar];
+  G.stage[ch.id]++;
+  G.day++;
+
+  const maxed = G.stage[ch.id] >= ch.scenes.length;
+  if(maxed){
+    showNotif('✨ ' + ch.name + "'s story complete!", ch.color);
+  } else {
+    showNotif('♥ Affection with ' + ch.name + ': ' + G.affection[ch.id], ch.color);
+  }
+
+  // Check if ALL characters are maxed
+  const allDone = Object.values(CHARS).every(c => G.stage[c.id] >= c.scenes.length);
+  if(allDone){
+    setTimeout(()=>showVictory(), 1500);
+  } else {
+    showHub();
+  }
+}
+
+function showVictory(){
+  // Create victory screen content dynamically
+  const portraitArea = document.getElementById('portrait-area');
+  const dArea = document.getElementById('dialogue-area');
+  // Just go to hub with a notification for now - or we can make a nice ending
+  showNotif('🌟 ALL STORIES COMPLETE — You are the heart of Nexus Prime! 🌟', '#ffd700');
   showHub();
 }
 
-// ─── INIT ─────────────────────────────────────────────────────────────────────
+// ─── UI UTILITIES ───
+function showAffectionPopup(pts, color){
+  const el = document.getElementById('aff-popup-inner');
+  el.textContent = '+' + pts + ' ♥';
+  el.style.color = color;
+  const popup = document.getElementById('affection-popup');
+  popup.style.display = 'block';
+  clearTimeout(window._affTimer);
+  window._affTimer = setTimeout(()=>{popup.style.display='none';}, 1200);
+}
+
+function showNotif(msg, color){
+  const n = document.getElementById('notif');
+  n.textContent = msg;
+  n.style.borderColor = color || '#e091c0';
+  n.style.color = color || '#e091c0';
+  n.style.display = 'block';
+  clearTimeout(window._notifTimer);
+  window._notifTimer = setTimeout(()=>{n.style.display='none';}, 3500);
+}
+
+// ─── INIT ───
 showScreen('title');
 </script>
 </body>
